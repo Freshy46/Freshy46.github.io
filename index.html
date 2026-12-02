@@ -319,6 +319,11 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } .sk .bar i { width: var(--w); } }
 </style>
 <link rel="stylesheet" href="assets/plain.css">
+<style>
+.embed{max-width:1040px;margin:0 auto;padding:40px 16px 8px;border-top:1px solid #2c2c2c}
+.embed-h{font-size:22px;font-weight:700;margin:0 0 14px;color:#f2f2f2}
+.embed-f{display:block;width:100%;min-height:200px;border:1px solid #2c2c2c;border-radius:14px;background:#171717}
+</style>
 </head>
 <body>
 <canvas id="neb" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><canvas id="bgfx" aria-hidden="true"></canvas>
@@ -345,7 +350,7 @@
           <div class="roles" aria-label="Minecraft developer"><span id="rt">Minecraft developer</span></div>
           <p class="about">I build Java plugins for Paper 1.21, Skript tooling, Discord bots and storefronts, built to order by one developer. Working demo first, then I iterate until it feels right.</p>
           <div class="cta"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="#contact">Contact me</a><a class="btn ghost" href="#downloads">Downloads</a></div>
-          <div class="links"><a href="https://github.com/Freshy46">GitHub</a><a href="https://www.tiktok.com/@fresh4664">TikTok</a><a href="https://steamcommunity.com/profiles/76561198789042912">Steam</a><a href="https://open.spotify.com/user/31f23ugsctwdxtrzavauar3mbm3q">Spotify</a><a href="#more">More pages</a></div>
+          <div class="links"><a href="https://github.com/Freshy46">GitHub</a><a href="https://www.tiktok.com/@fresh4664">TikTok</a><a href="https://steamcommunity.com/profiles/76561198789042912">Steam</a><a href="https://open.spotify.com/user/31f23ugsctwdxtrzavauar3mbm3q">Spotify</a><a href="#p-jarvis">JARVIS</a></div>
         </div>
         <dl class="facts">
           <div><dt>Writes</dt><dd>Java 21 · Paper API</dd></div>
@@ -747,8 +752,39 @@
     const jump = () => { if (id === "work") scrollTo({ top: (de.classList.contains("no-tun") ? t.getBoundingClientRect().top + scrollY : tunTop), behavior: "instant" }); else t.scrollIntoView({ behavior: "instant", block: "start" }); history.replaceState(null, "", "#" + id); };
     if (reduce) { jump(); return; } const w = $("wipe"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go"); setTimeout(jump, 430); setTimeout(() => w.classList.remove("go"), 900); });
 </script>
-<section class="wrap more-sec" id="more"><h3>More pages</h3><div class="more-links"><a href="aegisstaff.html">aegisstaff</a><a href="blockmorph.html">blockmorph</a><a href="civilisation.html">civilisation</a><a href="crysgear.html">crysgear</a><a href="customperms.html">customperms</a><a href="details.html">details</a><a href="ffastats.html">ffastats</a><a href="freshsus.html">freshsus</a><a href="jarvis.html">jarvis</a><a href="kyroncrates.html">kyroncrates</a><a href="kyronsmp.html">kyronsmp</a><a href="morph.html">morph</a><a href="reviews.html">reviews</a><a href="services.html">services</a><a href="sk-keys.html">sk-keys</a><a href="sk-makesay.html">sk-makesay</a><a href="sk-rules.html">sk-rules</a><a href="skripts.html">skripts</a></div></section>
+<section class="embed" id="p-aegisstaff"><h2 class="embed-h">AegisStaff</h2><iframe class="embed-f" src="aegisstaff.html" title="AegisStaff" scrolling="no"></iframe></section>
+<section class="embed" id="p-blockmorph"><h2 class="embed-h">Block Morph</h2><iframe class="embed-f" src="blockmorph.html" title="Block Morph" scrolling="no"></iframe></section>
+<section class="embed" id="p-civilisation"><h2 class="embed-h">Civilisation</h2><iframe class="embed-f" src="civilisation.html" title="Civilisation" scrolling="no"></iframe></section>
+<section class="embed" id="p-crysgear"><h2 class="embed-h">Crysgear</h2><iframe class="embed-f" src="crysgear.html" title="Crysgear" scrolling="no"></iframe></section>
+<section class="embed" id="p-customperms"><h2 class="embed-h">CustomPerms</h2><iframe class="embed-f" src="customperms.html" title="CustomPerms" scrolling="no"></iframe></section>
+<section class="embed" id="p-details"><h2 class="embed-h">Contact</h2><iframe class="embed-f" src="details.html" title="Contact" scrolling="no"></iframe></section>
+<section class="embed" id="p-ffastats"><h2 class="embed-h">FFA Stats</h2><iframe class="embed-f" src="ffastats.html" title="FFA Stats" scrolling="no"></iframe></section>
+<section class="embed" id="p-freshsus"><h2 class="embed-h">Fresh&#x27;s Sus</h2><iframe class="embed-f" src="freshsus.html" title="Fresh&#x27;s Sus" scrolling="no"></iframe></section>
+<section class="embed" id="p-jarvis"><h2 class="embed-h">JARVIS</h2><iframe class="embed-f" src="jarvis.html" title="JARVIS. A personal AI assistant with a voice, a HUD and 222 " scrolling="no"></iframe></section>
+<section class="embed" id="p-kyroncrates"><h2 class="embed-h">KyronCrates</h2><iframe class="embed-f" src="kyroncrates.html" title="KyronCrates" scrolling="no"></iframe></section>
+<section class="embed" id="p-kyronsmp"><h2 class="embed-h">Kyron SMP store</h2><iframe class="embed-f" src="kyronsmp.html" title="Kyron SMP store" scrolling="no"></iframe></section>
+<section class="embed" id="p-morph"><h2 class="embed-h">Morph</h2><iframe class="embed-f" src="morph.html" title="Morph" scrolling="no"></iframe></section>
+<section class="embed" id="p-reviews"><h2 class="embed-h">Reviews</h2><iframe class="embed-f" src="reviews.html" title="Reviews" scrolling="no"></iframe></section>
+<section class="embed" id="p-services"><h2 class="embed-h">Services</h2><iframe class="embed-f" src="services.html" title="Services" scrolling="no"></iframe></section>
+<section class="embed" id="p-sk-keys"><h2 class="embed-h">keys.sk</h2><iframe class="embed-f" src="sk-keys.html" title="keys.sk" scrolling="no"></iframe></section>
+<section class="embed" id="p-sk-makesay"><h2 class="embed-h">makesay.sk</h2><iframe class="embed-f" src="sk-makesay.html" title="makesay.sk" scrolling="no"></iframe></section>
+<section class="embed" id="p-sk-rules"><h2 class="embed-h">rules.sk</h2><iframe class="embed-f" src="sk-rules.html" title="rules.sk" scrolling="no"></iframe></section>
+<section class="embed" id="p-skripts"><h2 class="embed-h">Skript tooling</h2><iframe class="embed-f" src="skripts.html" title="Skript tooling" scrolling="no"></iframe></section>
 <canvas id="dots" aria-hidden="true"></canvas>
 <script src="assets/dots.js"></script>
+<script>
+(function(){
+ document.querySelectorAll("iframe.embed-f").forEach(function(f){
+  f.addEventListener("load",function(){try{ d0=0;
+   var d=f.contentDocument;if(!d)return;
+   var st=d.createElement("style");
+   st.textContent="header,nav,footer,.nav,.topbar,#nav,#snd,[id=snd],.cookie,.scrollcue,#loader,#snow,.veil{display:none!important}body{padding-top:0!important;min-height:0!important;margin:0!important}html,body{overflow:visible!important;height:auto!important}";
+   d.head.appendChild(st);
+   var fit=function(){var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>1400){f.scrolling="yes";h=1400}else{f.scrolling="no"}f.style.height=h+"px"};
+   fit();new ResizeObserver(fit).observe(d.body);
+  }catch(e){}});
+ });
+})();
+</script>
 </body>
 </html>
