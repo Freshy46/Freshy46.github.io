@@ -1,30 +1,30 @@
 :root{
   --bg:#171717;
-  --panel:#151922;
-  --panel-2:#191e29;
-  --line:#232936;
-  --line-2:#39445a;
-  --text:#e8ecf3;
+  --panel:#1c1c1c;
+  --panel-2:#1c1c1c;
+  --line:#1c1c1c;
+  --line-2:#2a2a2a;
+  --text:#e6e6e6;
   --muted:#8d8d8d;
   --dim:#5d687d;
   --accent:#8d8d8d;
-  --sunken:#11151d;
-  --code:#0a0d12;
-  --code-text:#c9d3e2;
-  --bar:rgba(13,15,20,.78);
+  --sunken:#1c1c1c;
+  --code:#1c1c1c;
+  --code-text:#e6e6e6;
+  --bar:rgba(28,28,28,.78);
   --on-accent:#171717;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
   --sans:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 body.crysgear{--accent:#5EE6B0}
-body.crates{--accent:#8b5cf6}
+body.crates{--accent:#5ee6b0}
 body.skripts{--accent:#4ade80}
-body.store{--accent:#3b82f6}
+body.store{--accent:#5ee6b0}
 body.jarvis{--accent:#5ee6b0}
 body.morph{--accent:#34d399}
 body.blockmorph{--accent:#f472b6}
 body.civ{--accent:#fbbf24}
-body.aegis{--accent:#60a5fa}
+body.aegis{--accent:#5ee6b0}
 body.sus{--accent:#f87171}
 body.services{--accent:#5ee6b0}
 body.ffa{--accent:#ff5ec4}
@@ -442,7 +442,7 @@ summary:focus-visible{outline-offset:-2px}
   border:1px solid var(--line);border-radius:7px;padding:7px 10px;
   transition:border-color .15s,background .15s;
 }
-.cdbtn:hover{border-color:var(--c,var(--accent));background:#0d1016}
+.cdbtn:hover{border-color:var(--c,var(--accent));background:#1c1c1c}
 .ab-trig{position:relative;margin:8px 0 0;font:500 12.5px/1.5 var(--mono);color:var(--dim);max-width:none}
 .ab-desc{position:relative;margin:7px 0 0;color:var(--muted);font-size:14.5px;max-width:62ch}
 
@@ -473,18 +473,18 @@ summary:focus-visible{outline-offset:-2px}
 
 /* ---- light theme ---- */
 :root[data-theme="light"]{
-  --bg:#f7f8fa;
+  --bg:#e6e6e6;
   --panel:#ffffff;
   --panel-2:#ffffff;
-  --line:#e2e6ec;
-  --line-2:#c2cad6;
-  --text:#161b22;
+  --line:#e6e6e6;
+  --line-2:#e6e6e6;
+  --text:#1c1c1c;
   --muted:#57606d;
   --dim:#7b8494;
-  --sunken:#f0f2f6;
-  --code:#f4f6f9;
-  --code-text:#2b3440;
-  --bar:rgba(247,248,250,.82);
+  --sunken:#e6e6e6;
+  --code:#e6e6e6;
+  --code-text:#2a2a2a;
+  --bar:rgba(230,230,230,.82);
   --on-accent:#ffffff;
 }
 :root[data-theme="light"] .card,
@@ -492,8 +492,8 @@ summary:focus-visible{outline-offset:-2px}
 :root[data-theme="light"] .cta,
 :root[data-theme="light"] details,
 :root[data-theme="light"] .explorer,
-:root[data-theme="light"] .sim{box-shadow:0 1px 2px rgba(16,24,40,.05)}
-:root[data-theme="light"] a.card:hover{box-shadow:0 10px 24px -12px rgba(16,24,40,.28)}
+:root[data-theme="light"] .sim{box-shadow:0 1px 2px rgba(28,28,28,.05)}
+:root[data-theme="light"] a.card:hover{box-shadow:0 10px 24px -12px rgba(28,28,28,.28)}
 /* Light mode needs darker text on the brand fills to stay readable. */
 :root[data-theme="light"] .btn.primary{color:#ffffff}
 :root[data-theme="light"] .ex-pick[aria-pressed="true"]{color:#171717}
