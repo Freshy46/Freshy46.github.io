@@ -529,7 +529,7 @@
   (function loop() { let last = 0; const f = now => { const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; if (!document.hidden) for (const t of ticks) t(now, dt); requestAnimationFrame(f); }; requestAnimationFrame(f); })();
 
   /* ---- sound: the same switch as the main site, and it carries over between pages ---- */
-  const au = new Audio("superstar.mp3"); au.loop = true; au.volume = .5; let sndOn = false, wantSnd = true; const sbtn = $("snd");
+  const au = new Audio("superstar.mp3"); au.loop = true; au.volume = .5; let sndOn = false, wantSnd = false; const sbtn = $("snd");
   const label = () => { sbtn.textContent = sndOn ? "Sound On" : "Sound Off"; };
   const evs = ["pointerdown", "keydown", "touchend"];
   const kick = e => { if (e && e.target && e.target.closest && e.target.closest("#snd")) return; evs.forEach(n => removeEventListener(n, kick, true)); if (wantSnd && !sndOn) startSnd(); };
