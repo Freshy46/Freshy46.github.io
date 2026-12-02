@@ -1,18 +1,18 @@
 :root{
-  --bg:#0d0f14;
+  --bg:#171717;
   --panel:#151922;
   --panel-2:#191e29;
   --line:#232936;
   --line-2:#39445a;
   --text:#e8ecf3;
-  --muted:#8b96ab;
+  --muted:#8d8d8d;
   --dim:#5d687d;
-  --accent:#8b96ab;
+  --accent:#8d8d8d;
   --sunken:#11151d;
   --code:#0a0d12;
   --code-text:#c9d3e2;
   --bar:rgba(13,15,20,.78);
-  --on-accent:#0d0f14;
+  --on-accent:#171717;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
   --sans:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -20,15 +20,15 @@ body.crysgear{--accent:#5EE6B0}
 body.crates{--accent:#8b5cf6}
 body.skripts{--accent:#4ade80}
 body.store{--accent:#3b82f6}
-body.jarvis{--accent:#22d3ee}
+body.jarvis{--accent:#5ee6b0}
 body.morph{--accent:#34d399}
 body.blockmorph{--accent:#f472b6}
 body.civ{--accent:#fbbf24}
 body.aegis{--accent:#60a5fa}
 body.sus{--accent:#f87171}
-body.services{--accent:#a855f7}
+body.services{--accent:#5ee6b0}
 body.ffa{--accent:#ff5ec4}
-body.perms{--accent:#55d6ff}
+body.perms{--accent:#5ee6b0}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -67,8 +67,8 @@ a:hover{text-decoration:underline}
 .top .home:hover{text-decoration:none}
 .top .home .mark{
   width:21px;height:21px;flex:none;border-radius:7px;
-  background:linear-gradient(140deg,#22d3ee,#6366f1 62%,#a855f7);
-  box-shadow:0 4px 16px -5px #6366f1, inset 0 1px 0 rgba(255,255,255,.28);
+  background:linear-gradient(140deg,#5ee6b0,#5ee6b0 62%,#5ee6b0);
+  box-shadow:0 4px 16px -5px #5ee6b0, inset 0 1px 0 rgba(255,255,255,.28);
   transform:rotate(11deg);
   transition:transform .28s cubic-bezier(.22,.7,.3,1);
 }
@@ -496,7 +496,7 @@ summary:focus-visible{outline-offset:-2px}
 :root[data-theme="light"] a.card:hover{box-shadow:0 10px 24px -12px rgba(16,24,40,.28)}
 /* Light mode needs darker text on the brand fills to stay readable. */
 :root[data-theme="light"] .btn.primary{color:#ffffff}
-:root[data-theme="light"] .ex-pick[aria-pressed="true"]{color:#0d0f14}
+:root[data-theme="light"] .ex-pick[aria-pressed="true"]{color:#171717}
 :root[data-theme="light"] .skip{color:#ffffff}
 
 /* ---- theme toggle ---- */
