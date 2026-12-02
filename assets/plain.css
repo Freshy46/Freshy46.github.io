@@ -1,0 +1,58 @@
+/* plain layer: calm, flat, readable. loaded last so it overrides the effects stylesheet */
+*,*::before,*::after{animation:none!important;transition:none!important}
+body{background:#0b0a10!important;color:#e7e4ee!important;font-family:Inter,system-ui,sans-serif}
+#neb,#bgfx,.veil,.scrollcue,.cur{display:none!important}
+.hi,.rv,.reveal,[data-r]{opacity:1!important;transform:none!important;filter:none!important}
+.neon,.name{text-shadow:none!important;color:#f2eff7!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.name i{color:inherit!important}
+.hero{padding:0 0 40px}
+.banner{display:block;width:100%;aspect-ratio:2.5/1;object-fit:cover;border-radius:12px;border:1px solid #241f30;margin-top:72px}
+.hero-in{position:relative;margin-top:-44px;padding:0 4px}
+.pfp{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #0b0a10;display:block;background:#15121e}
+.hero h1,.hero .name{font-size:28px;font-weight:700;margin:14px 0 4px;letter-spacing:0}
+.hero .tag,.hero .roles{color:#a49eb4;font-size:14px}
+.hero h1{font-size:30px}
+.hero p.about{color:#b9b3c6;max-width:60ch;line-height:1.6;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{border-radius:8px;padding:9px 14px;font-size:14px;background:#e7e4ee;color:#0b0a10;border:1px solid #e7e4ee}
+.btn.ghost{background:transparent;color:#e7e4ee;border:1px solid #3a3449}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:14px}
+.links a{color:#b9b3c6;text-decoration:none;border-bottom:1px solid #3a3449}
+.links a:hover{color:#fff;border-color:#e7e4ee}
+.facts{margin-top:18px;font-size:14px}
+.facts dt{color:#8d86a0}
+.facts dd{color:#dcd8e6;margin:0 0 8px}
+.nav{background:#0b0a10!important;border-bottom:1px solid #1d1928!important;backdrop-filter:none!important}
+.vouch-sec{padding:56px 0 8px}
+.vouch-sec h2{font-size:22px;font-weight:700;margin:0 0 6px;color:#f2eff7}
+.vouch-sec .sub{color:#8d86a0;font-size:14px;margin:0 0 22px}
+.vouch-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vouch{margin:0;background:#120f19;border:1px solid #241f30;border-radius:12px;padding:20px}
+.vouch blockquote{margin:0;color:#cfc9da;font-size:14px;line-height:1.65}
+.vouch figcaption{margin-top:14px;color:#8d86a0;font-size:13px}
+.vouch figcaption b{color:#f2eff7;font-weight:700}
+
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block!important}
+.more-sec{padding:40px 0 60px;border-top:1px solid #1d1928;margin-top:40px}
+.more-sec h3{font-size:14px;font-weight:600;color:#8d86a0;margin:0 0 12px}
+.more-links{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px}
+.more-links a{color:#8d86a0;text-decoration:none}
+.more-links a:hover{color:#f2eff7}
+.hero,.hero-in,.hero-row{display:block!important;grid-template-columns:none!important;width:auto!important;max-width:760px;margin-left:auto;margin-right:auto}
+.hero{padding:0 16px 40px}
+.hero-row>div:first-child{max-width:620px}
+.hero .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;max-width:620px}
+.facts>div{border:0!important;padding:0!important;margin:0!important;display:block}
+.facts dt{display:inline;margin-right:8px}
+.facts dd{display:inline}
+.links a,.cta a{background:none!important;box-shadow:none!important;border-radius:6px;padding:0 0 1px!important;min-height:0!important;width:auto!important;display:inline!important;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.cta a{display:inline-flex!important;padding:9px 14px!important;border-radius:8px!important}
+.pfp{width:96px;height:96px;margin:0}
+.hero-in{margin-top:-48px;position:relative;z-index:1}
+#dots{z-index:0}
+.wrap,section,footer,header{position:relative;z-index:1}
+.cta a.btn{color:#0b0a10!important}
+.cta a.btn.ghost{color:#e7e4ee!important}
+#vc{font-size:14px!important;font-weight:600!important;color:#dcd8e6!important;letter-spacing:0!important;line-height:1.4!important;font-family:inherit!important}
+#vrow{padding:0!important;display:block}

@@ -8,7 +8,7 @@
 <meta name="description" content="Java plugins on Paper 1.21, mods, texture packs, Discord bots and storefronts, built to order by one developer. Working demo first, iterate until it feels right.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bungee&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #07060b; --card: rgba(22,18,31,.8); --card-2: rgba(30,25,42,.94); --bd: rgba(255,255,255,.1); --bd-2: rgba(255,255,255,.2);
@@ -318,6 +318,7 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } .sk .bar i { width: var(--w); } }
 </style>
+<link rel="stylesheet" href="assets/plain.css">
 </head>
 <body>
 <canvas id="neb" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><canvas id="bgfx" aria-hidden="true"></canvas>
@@ -336,27 +337,26 @@
 
 <main id="top">
   <section class="hero wrap" id="hero">
+    <img class="banner" src="assets/img/banner.webp" alt="">
     <div class="hero-in">
-      <span class="tag hi" style="--d:1">// MINECRAFT DEVELOPER · JAVA · PAPER · SKRIPT · FRONT-END</span>
-      <div class="name neon hi" id="wordmark" style="--d:2">Fresh<i>.</i></div>
+      <img class="pfp" src="assets/img/pfp.webp" alt="fresh">
+      <div class="name" id="wordmark">fresh</div>
       <div class="hero-row" id="heroRow">
         <div>
-          <div class="roles hi" style="--d:3" aria-label="Plugin developer, Skript tooling, Discord bots, storefronts, AI tooling"><span id="rt"></span><span class="cur"></span></div>
-          <h1 class="hi" style="--d:4">I build things that do something.</h1>
-          <p class="about hi" style="--d:5">An AI assistant with its own voice. Java plugins on Paper 1.21: combat, loot, morphing, whole civilisations. The Skript that holds a live server together, and the storefront that pays for it. All mine, start to finish. Not things that demo well.</p>
-          <div class="cta hi" style="--d:6"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
+          <div class="roles" aria-label="Minecraft developer"><span id="rt">Minecraft developer</span></div>
+          <p class="about">I build Java plugins for Paper 1.21, Skript tooling, Discord bots and storefronts, built to order by one developer. Working demo first, then I iterate until it feels right.</p>
+          <div class="cta"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="#contact">Contact me</a><a class="btn ghost" href="#downloads">Downloads</a></div>
+          <div class="links"><a href="https://github.com/Freshy46">GitHub</a><a href="https://www.tiktok.com/@fresh4664">TikTok</a><a href="https://steamcommunity.com/profiles/76561198789042912">Steam</a><a href="https://open.spotify.com/user/31f23ugsctwdxtrzavauar3mbm3q">Spotify</a><a href="jarvis.html">JARVIS</a></div>
         </div>
-        <dl class="facts hi" style="--d:7">
+        <dl class="facts">
           <div><dt>Writes</dt><dd>Java 21 · Paper API</dd></div>
           <div><dt>Also</dt><dd>Skript · discord.js · Stripe · vanilla JS</dd></div>
-          <div><dt>Built</dt><dd>12 projects · one developer</dd></div>
           <div><dt>Reach me</dt><dd>Discord fresh46_</dd></div>
           <div id="vrow" hidden><dt>visits</dt><dd id="vc"></dd></div>
         </dl>
       </div>
     </div>
-    <div class="scrollcue hi" style="--d:9" aria-hidden="true">Scroll</div>
-  </section>
+  </section><div class="scrollcue" aria-hidden="true"></div>
 
   <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
@@ -431,7 +431,17 @@
     </figure>
   </section>
 
-  <section id="process" class="wrap">
+  <section class="wrap vouch-sec" id="vouches">
+  <h2>Vouches</h2>
+  <p class="sub">What people have said about working with me, from Discord.</p>
+  <div class="vouch-grid">
+    <figure class="vouch"><blockquote>Fresh is a active kind and helpful developer and staff in general. He was staff for around a month before the server got shut due to me losing access to my old discord account. In that short month he was always active and making sure the community was having fun and constantly pushing updates. After a while I let him become a staff manager as well as a developer because I felt like he could do a good job of making sure the staff were okay. He proved himself quickly and everytime we hired a new staff he would make sure they understood everything well and if they needed any help he was there for them instantly no matter the task. When it comes down to actual players he was always making sure any reports or tickets in general were taken care of.</blockquote><figcaption><b>frezimush</b> · Discord</figcaption></figure>
+    <figure class="vouch"><blockquote>You should choose fresh as dev or staff over other applicants because hes a very active and kind staff member. He has alot of experience when it comes to deving, he knows how to do alot fx how to make plugins, skripts, fix errors or issues. He is also very calm when someone is being rude or threatning him. Main reasons you should choose him. Hes active. He is very, dedicated with servers he gets staff on, He is very kindhearted.</blockquote><figcaption><b>Joey</b> · Discord</figcaption></figure>
+    <figure class="vouch"><blockquote>I chose fresh over other staff as his application stood out to me, he was kind responsive and always willing to assist players no matter what the issue was. He was a dev on my server for around 2 months before I made him manager then co owner due to his amount of experience and knowledge of network like servers. There was a situation where a player had gotten his ip and was trying to blackmail him but he remained calm and didn't make a mistake and ignored the player. So the main reasons you should choose him as dev or staff is: his activeness, his dedication, knowledge, kindness and his massive sense of community.</blockquote><figcaption><b>hydao</b> · Discord</figcaption></figure>
+  </div>
+</section>
+
+<section id="process" class="wrap">
     <span class="eyebrow">Process</span>
     <h2 class="h hrv">How I work.</h2>
     <p class="lede">You always get something runnable early. Not a progress update. An actual jar you can drop on a test server and click around in.</p>
@@ -597,7 +607,7 @@
   label(); if (!SILENT) { let off = false; try { off = sessionStorage.getItem("snd") === "0"; } catch (e) {} if (off) wantSnd = false; else startSnd(); }
 
   /* ---------- hero: ghost rows, roles, marquee ---------- */
-  (function typing() { const rt = $("rt"), roles = ["Plugin developer", "Skript tooling", "Discord bots", "Storefronts", "AI tooling", "Texture packs"];
+  (function typing() { return; const rt = $("rt"), roles = ["Plugin developer", "Skript tooling", "Discord bots", "Storefronts", "AI tooling", "Texture packs"];
     if (reduce) { rt.textContent = roles[0]; return; } let ri = 0, ci = 0, del = false;
     (function tick() { const w = roles[ri]; rt.textContent = w.slice(0, ci); let wait = del ? 38 : 85;
       if (!del && ci === w.length) { del = true; wait = 1500; } else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; wait = 350; } else ci += del ? -1 : 1; setTimeout(tick, wait); })(); })();
@@ -751,5 +761,8 @@
     const jump = () => { if (id === "work") scrollTo({ top: (de.classList.contains("no-tun") ? t.getBoundingClientRect().top + scrollY : tunTop), behavior: "instant" }); else t.scrollIntoView({ behavior: "instant", block: "start" }); history.replaceState(null, "", "#" + id); };
     if (reduce) { jump(); return; } const w = $("wipe"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go"); setTimeout(jump, 430); setTimeout(() => w.classList.remove("go"), 900); });
 </script>
+<section class="wrap more-sec" id="more"><h3>More pages</h3><div class="more-links"><a href="aegisstaff.html">aegisstaff</a><a href="blockmorph.html">blockmorph</a><a href="civilisation.html">civilisation</a><a href="crysgear.html">crysgear</a><a href="customperms.html">customperms</a><a href="details.html">details</a><a href="ffastats.html">ffastats</a><a href="freshsus.html">freshsus</a><a href="jarvis.html">jarvis</a><a href="kyroncrates.html">kyroncrates</a><a href="kyronsmp.html">kyronsmp</a><a href="morph.html">morph</a><a href="reviews.html">reviews</a><a href="services.html">services</a><a href="sk-keys.html">sk-keys</a><a href="sk-makesay.html">sk-makesay</a><a href="sk-rules.html">sk-rules</a><a href="skripts.html">skripts</a></div></section>
+<canvas id="dots" aria-hidden="true"></canvas>
+<script src="assets/dots.js"></script>
 </body>
 </html>
