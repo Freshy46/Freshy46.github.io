@@ -95,3 +95,8 @@ body,body *{font-family:Arial,Helvetica,sans-serif!important}
 .hero-in{min-height:calc(100vh - 200px)!important;align-content:stretch!important;grid-template-rows:auto 1fr}
 .hero-in #heroRow{align-self:center}
 .hero-in .pfp{align-self:center}
+/* bars match the site greys */
+.nav{background:#171717!important;border:1px solid #2c2c2c!important;box-shadow:none!important}
+.nav a,.nav button,.nav .menu,.nav #menuBtn{background:#202020!important;border:1px solid #2c2c2c!important;box-shadow:none!important}
+.nav a.cur,.nav a:hover{background:#2a2a2a!important;border-color:#3a3a3a!important}
+.nav .logo{color:#f2f2f2!important}
