@@ -84,3 +84,14 @@ body{background:#171717!important}
 .hero-in #heroRow>div:first-child{display:block}
 /* font: Arial, matching the reference site */
 body,body *{font-family:Arial,Helvetica,sans-serif!important}
+/* hero fills the screen */
+.hero{min-height:100vh;display:flex!important;flex-direction:column;justify-content:center;padding-top:110px!important;padding-bottom:60px!important;box-sizing:border-box}
+.hero-in{min-height:calc(100vh - 230px);align-content:center}
+.hero-in .pfp{align-self:center}
+.hero-in .banner{margin-top:0!important}
+.hero-in .cta a.btn,.hero-in .cta a.btn.ghost,.cta a.btn{background:#5EE6B0!important;border-color:#5EE6B0!important;color:#0b1f17!important}
+.hero-in .cta a{background:#5EE6B0!important;border-color:#5EE6B0!important;color:#0b1f17!important}
+.hero-in{min-height:0!important}
+.hero-in{min-height:calc(100vh - 200px)!important;align-content:stretch!important;grid-template-rows:auto 1fr}
+.hero-in #heroRow{align-self:center}
+.hero-in .pfp{align-self:center}

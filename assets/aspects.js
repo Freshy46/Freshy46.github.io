@@ -90,7 +90,7 @@
     },
 
     fire: {
-      name: "Fire", colour: "#ff8c1e",
+      name: "Fire", colour: "#5EE6B0",
       blurb: "The one that changes where you can go. Lava stops being terrain and starts being cover.",
       passives: [
         { min: 1, text: "Fire resistance at all times" },
