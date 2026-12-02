@@ -9,7 +9,7 @@
     { name: "Netherite Ingot", weight: 1,  colour: "#8f7f74" },
     { name: "Enchanted Diamond Kit", weight: 3, colour: "#4ce0d5" },
     { name: "Golden Apple x8", weight: 10, colour: "#ffd63c" },
-    { name: "Diamond Block x4", weight: 25, colour: "#3fd6f5" },
+    { name: "Diamond Block x4", weight: 25, colour: "#5ee6b0" },
     { name: "Iron Block x8", weight: 60, colour: "#b7bfc9" }
   ];
 

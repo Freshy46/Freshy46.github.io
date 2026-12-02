@@ -1,7 +1,7 @@
 (function(){
 const c=document.getElementById("dots");if(!c)return;const x=c.getContext("2d");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cols=["#3a3449","#4b4560","#2e3f6b","#4a6cb0","#6a5a8c","#8d86a0"];
+const cols=["#3a3449","#4b4560","#2a2a2a","#5ee6b0","#5ee6b0","#8d86a0"];
 let W,H,cell=12,cells=[];
 function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
  const cw=Math.ceil(innerWidth/cell),ch=Math.ceil(innerHeight/cell);cells=[];
