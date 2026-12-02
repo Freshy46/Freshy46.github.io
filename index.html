@@ -334,7 +334,7 @@
   <a class="logo" href="#top"><b>F</b>fresh.</a>
   <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuList">Menu</button>
   <ul id="menuList">
-    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li><li><a href="#downloads">Downloads</a></li><li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li>
     <li><a href="#reviews">Reviews</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li><li><a class="cur" href="#contact">Contact</a></li>
   </ul>
 </header>
@@ -349,7 +349,7 @@
         <div>
           <div class="roles" aria-label="Minecraft developer"><span id="rt">Minecraft developer</span></div>
           <p class="about">I build Java plugins for Paper 1.21, Skript tooling, Discord bots and storefronts, built to order by one developer. Working demo first, then I iterate until it feels right.</p>
-          <div class="cta"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="#contact">Contact me</a><a class="btn ghost" href="#downloads">Downloads</a></div>
+          <div class="cta"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
           <div class="links"><a href="https://github.com/Freshy46">GitHub</a><a href="https://www.tiktok.com/@fresh4664">TikTok</a><a href="https://steamcommunity.com/profiles/76561198789042912">Steam</a><a href="https://open.spotify.com/user/31f23ugsctwdxtrzavauar3mbm3q">Spotify</a><a href="#p-jarvis">JARVIS</a></div>
         </div>
         <dl class="facts">
@@ -407,15 +407,7 @@
     </div>
   </section>
 
-  <section id="downloads" class="wrap">
-    <span class="eyebrow">Downloads</span>
-    <h2 class="h hrv">Try out my plugins before ordering one.</h2>
-    <p class="lede">Five small plugins you can run on your own test server. Drop the jar into your plugins folder, restart, and see how I build before you spend anything. They're built for Paper 1.21.</p>
-    <div class="dl-top"><a class="btn" id="dlall" href="downloads/simple-plugins.zip" download data-name="all five plugins">Download all 5 (zip)</a><span class="dl-hint">Or take just the ones you want.</span></div>
-    <div class="dl-grid" id="dlgrid"></div>
-    <div class="dl-cta glass"><div><b>Like how they work?</b><span>The bigger systems on this site are built to order the same way.</span></div><a class="btn ghost" href="#contact">Tell me what you want</a></div>
-  </section>
-
+  
   <section id="services" class="wrap">
     <span class="eyebrow">Services</span>
     <h2 class="h hrv">Built to order.</h2>
@@ -676,13 +668,15 @@
       (function s(t) { const p = Math.min((t - t0) / 900, 1); out.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(s); })(t0); }).catch(() => {}); }
   visitCounter();
 
-  /* ---------- downloads ---------- */
+  /* ---------- downloads (section removed) ---------- */
+  if (document.getElementById("dlgrid")) {
   const DL = [{"file": "SimpleFakeBase-1.0.0.jar", "name": "SimpleFakeBase", "version": "1.0.0", "desc": "Paste a schematic anywhere so media can film a fake base raid.", "cmds": ["spawnfakebase"], "soft": ["WorldEdit", "FastAsyncWorldEdit"], "kb": 27.8}, {"file": "SimpleFly-2.0.0.jar", "name": "SimpleFly", "version": "2.0.0", "desc": "/fly and /flyspeed with saved settings.", "cmds": ["simplefly", "fly", "flyspeed"], "soft": [], "kb": 10.9}, {"file": "SimpleHomes-1.0.0.jar", "name": "SimpleHomes", "version": "1.0.0", "desc": "Set, visit and manage homes.", "cmds": ["sethome", "home", "delhome", "homes"], "soft": [], "kb": 38.0}, {"file": "SimpleSettings-1.0.0.jar", "name": "SimpleSettings", "version": "1.0.0", "desc": "/settings - choose whether other players can send you teleport requests, payments and messages.", "cmds": ["settings"], "soft": [], "kb": 10.2}, {"file": "SimpleStaffTime-1.0.0.jar", "name": "SimpleStaffTime", "version": "1.0.0", "desc": "Tracks how long staff are online each day and sends a report to a Discord webhook when the day ends.", "cmds": ["stafftime"], "soft": [], "kb": 15.1}];
   DL.forEach(p => { const c = el("div", "glass dl"); const h = el("div", "dl-h"); h.append(el("h3", null, p.name), el("span", null, "v" + p.version));
     c.append(h, el("p", null, p.desc), el("div", "cmds", p.cmds.map(x => "/" + x).join(" ")));
     if (p.soft && p.soft.length) c.append(el("div", "opt", "Optional: " + p.soft.join(" or ")));
     const f = el("div", "dl-f"), a = el("a", "btn sm", "Download .jar"); a.href = "downloads/" + p.file; a.setAttribute("download", ""); a.dataset.name = p.name; f.append(el("small", null, p.kb + " KB"), a); c.append(f); $("dlgrid").append(c); });
 
+  }
   /* ---------- thank-you popup after a download ---------- */
   (function thanks() { const box = $("thanks"); let timer = 0;
     const hide = () => { box.classList.remove("on"); clearTimeout(timer); setTimeout(() => { if (!box.classList.contains("on")) box.hidden = true; }, 350); };
