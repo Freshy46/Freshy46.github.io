@@ -82,3 +82,5 @@ body{background:#171717!important}
 .hero-in #heroRow{grid-row:2!important;grid-column:2!important;margin-top:50px!important}
 .hero-in{padding-bottom:28px}
 .hero-in #heroRow>div:first-child{display:block}
+/* font: Arial, matching the reference site */
+body,body *{font-family:Arial,Helvetica,sans-serif!important}
