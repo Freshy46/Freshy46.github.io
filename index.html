@@ -159,7 +159,35 @@
     color: #e6f1ff;
     white-space: pre-line;
   }
-  footer { text-align: center; color: var(--muted); font-size: 9px; padding: 8px 0 30px; position: relative; z-index: 1; }
+  .handle {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--night-1); color: var(--snow);
+    border: 4px solid var(--border); box-shadow: inset -4px -4px 0 #050a14;
+    font: inherit; font-size: 16px; padding: 12px 16px; margin: 4px 0 10px; cursor: pointer;
+  }
+  .handle:hover { border-color: #3a6fa8; }
+  .handle:focus-visible, .links a:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .handle .hc { font-size: 10px; color: var(--gold); }
+  .hint { color: var(--muted); font-size: 10px; }
+  .asks li { display: block; }
+  .asks li::before { content: "> "; color: var(--gold); }
+  .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+  .links a {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--panel-2); border: 4px solid var(--border); box-shadow: inset -4px -4px 0 #0b1424;
+    color: var(--snow); text-decoration: none; padding: 12px 14px;
+  }
+  .links a:hover { background: #26467a; }
+  .links a span { color: var(--accent); font-size: 9px; }
+  .visits {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--night-1); border: 3px solid var(--border);
+    color: var(--snow); font-size: 10px; padding: 6px 10px; margin-bottom: 10px;
+  }
+  .visits .dot { width: 8px; height: 8px; background: #5be37d; box-shadow: 0 0 6px #5be37d; animation: blink 1.6s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .visits .dot { animation: none; } }
+  footer { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--muted); font-size: 9px; padding: 8px 0 30px; position: relative; z-index: 1; }
   @media (max-width: 600px) {
     body { font-size: 10px; }
     .panel { padding: 14px; }
@@ -330,16 +358,93 @@ He had a great attitude to life, was extremely reliable and obviously cared abou
   <div data-view="contact" hidden>
   <div class="view-title"><h1>Contact</h1></div>
   <section class="panel" id="contact">
-    <p>Find me on Discord to talk about plugins, staff roles or anything Minecraft.</p>
+    <h2>DISCORD</h2>
+    <p>DM me on Discord and tell me what you're after. Include your server version, roughly how many players it needs to hold, and what you want it to do.</p>
+    <button class="handle" id="copyHandle" type="button" aria-label="Copy Discord username fresh46_">
+      <span class="hn">fresh46_</span><span class="hc" id="copyLabel">COPY</span>
+    </button>
+    <p class="hint">The fastest way to reach me about plugin work.</p>
+    <ul class="asks">
+      <li>Your server software and version.</li>
+      <li>Roughly how many players it needs to hold.</li>
+      <li>What it should feel like to the person using it.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>FIND ME</h2>
+    <div class="links">
+      <a href="https://github.com/Freshy46" target="_blank" rel="noopener"><b>GitHub</b><span>Freshy46</span></a>
+      <a href="https://www.tiktok.com/@fresh4664" target="_blank" rel="noopener"><b>TikTok</b><span>@fresh4664</span></a>
+      <a href="https://steamcommunity.com/profiles/76561198789042912" target="_blank" rel="noopener"><b>Steam</b><span>profile</span></a>
+      <a href="https://open.spotify.com/user/31f23ugsctwdxtrzavauar3mbm3q" target="_blank" rel="noopener"><b>Spotify</b><span>profile</span></a>
+      <a href="jarvis.html"><b>JARVIS</b><span>my AI project</span></a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>SERVERS</h2>
+    <p>Find me on these Discords to talk about plugins, staff roles or anything Minecraft.</p>
     <a class="btn" href="https://discord.gg/nostalgiasmp" target="_blank" rel="noopener">Join NostalgiaSMP</a>
     <a class="btn alt" href="https://discord.gg/orbitalffa" target="_blank" rel="noopener">Join Orbital FFA</a>
   </section>
   </div>
 </main>
 
-<footer>fresh - Made for Minecraft</footer>
+<footer>
+  <div class="visits" id="visits" hidden><span class="dot"></span><span id="visitCount">0</span> visits</div>
+  fresh - Made for Minecraft
+</footer>
 
 <script>
+  // Copy the Discord username.
+  (function () {
+    var btn = document.getElementById('copyHandle'), label = document.getElementById('copyLabel');
+    btn.addEventListener('click', function () {
+      function done(t) { label.textContent = t; setTimeout(function () { label.textContent = 'COPY'; }, 1600); }
+      if (navigator.clipboard) navigator.clipboard.writeText('fresh46_').then(function () { done('COPIED!'); }, function () { done('fresh46_'); });
+      else done('fresh46_');
+    });
+  })();
+
+  // Live visit counter: counts real visits (once per browser session) and
+  // refreshes every 30 seconds. Uses the same counter as the old homepage.
+  (function () {
+    var box = document.getElementById('visits'), out = document.getElementById('visitCount');
+    var url = 'https://abacus.jasoncameron.dev/';
+    var key = 'freshy46-github-io/visits';
+    var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var mine = location.hostname !== 'freshy46.github.io';
+    var skip = false, counted = false;
+    try {
+      if (/[?&]nocount\b/.test(location.search)) localStorage.setItem('nocount', '1');
+      skip = localStorage.getItem('nocount') === '1';
+      counted = sessionStorage.getItem('counted') === '1';
+    } catch (e) {}
+    var shown = 0;
+    function show(n) {
+      box.hidden = false;
+      var from = shown, t0 = performance.now();
+      shown = n;
+      (function step(t) {
+        var p = Math.min((t - t0) / 800, 1);
+        out.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    function load(hit) {
+      return fetch(url + (hit ? 'hit/' : 'get/') + key)
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          if (!d || typeof d.value !== 'number') return;
+          if (hit) { try { sessionStorage.setItem('counted', '1'); } catch (e) {} }
+          show(d.value);
+        });
+    }
+    load(!(local || mine || skip || counted)).catch(function () {});
+    setInterval(function () { if (!document.hidden) load(false).catch(function () {}); }, 30000);
+  })();
+
   // One page per nav link: #home, #roles, #vouches, #contact.
   (function () {
     var views = document.querySelectorAll('[data-view]');
