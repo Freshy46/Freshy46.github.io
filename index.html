@@ -3,781 +3,411 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171717">
-<title>fresh. Minecraft plugins, mods, bots and stores built to order</title>
-<meta name="description" content="Java plugins on Paper 1.21, mods, texture packs, Discord bots and storefronts, built to order by one developer. Working demo first, iterate until it feels right.">
+<title>fresh</title>
+<link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #171717; --card: rgba(28,28,28,.8); --card-2: rgba(28,28,28,.94); --bd: rgba(255,255,255,.1); --bd-2: rgba(255,255,255,.2);
-    --text: #f4efe9; --mute: #aaa2b4; --a1: #5EE6B0; --neon: #5EE6B0; --hot: #c9f5e2; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --r: 18px;
+    --night-1: #0b1424;
+    --night-2: #162a4a;
+    --panel: #15294a;
+    --panel-2: #1d3760;
+    --ice: #cfe9ff;
+    --snow: #ffffff;
+    --accent: #7fd1ff;
+    --gold: #f5c542;
+    --muted: #9fb6d6;
+    --border: #050a14;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-padding-top: 90px; background: var(--bg); overflow-x: clip; }
-  body { background: transparent; color: var(--text); font-family: "Archivo", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; } img, svg, canvas { display: block; max-width: 100%; }
-  ::selection { background: var(--a1); color: #1a0a06; }
-  :focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
-  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 64px); }
-
-  /* layers */
-  #neb { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -3; image-rendering: pixelated; opacity: .7; transform: scale(1.12); will-change: transform; }
-  .veil { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: rgba(28,28,28,.5); }
-  #bgfx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-  #wipe { position: fixed; inset: 0; z-index: 96; background: var(--a1); transform: translateY(101%); pointer-events: none; }
-  #wipe.go { animation: wipe .86s cubic-bezier(.7,0,.3,1) forwards; }
-  @keyframes wipe { 0% { transform: translateY(101%); } 45%, 55% { transform: translateY(0); } 100% { transform: translateY(-101%); } }
-
-  /* neon type */
-  .neon { color: transparent; -webkit-text-stroke: 2px var(--neon); }
-
-  .pill { font: 600 15px "Archivo", sans-serif; padding: 13px 24px; border-radius: 999px; border: 1px solid var(--bd-2); background: rgba(255,255,255,.05); color: var(--text); cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
-  .pill:hover { border-color: var(--a1); background: rgba(94,230,176,.14); transform: translateY(-1px); }
-  .pill.main { background: var(--a1); color: #1a0a06; border-color: transparent; font-weight: 800; }
-  .pill.main:hover { background: #5EE6B0; }
-
-  /* nav */
-  .nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 80; width: min(1280px, calc(100% - 28px)); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 14px; background: var(--card); border: 1px solid var(--bd); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Bungee", "Archivo", sans-serif; font-weight: 400; font-size: 19px; letter-spacing: .01em; padding-left: 4px; }
-  .logo b { width: 32px; height: 32px; border-radius: 10px; background: var(--a1); color: #1a0a06; display: grid; place-items: center; font-size: 16px; line-height: 1; padding-bottom: 1px; }
-  .nav ul { list-style: none; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-  .nav ul a, .nav ul button { display: block; text-decoration: none; font: 600 14.5px "Archivo", sans-serif; color: var(--text); padding: 9px 15px; border-radius: 12px; border: 1px solid var(--bd); background: rgba(255,255,255,.03); cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
-  .nav ul a:hover, .nav ul button:hover { border-color: rgba(94,230,176,.75); background: rgba(94,230,176,.12); transform: translateY(-1px); }
-  .nav ul a.cur { border-color: rgba(94,230,176,.7); background: rgba(94,230,176,.14); }
-  .nav ul button { font-family: var(--mono); font-size: 13px; }
-  .menu { display: none; background: rgba(255,255,255,.04); border: 1px solid var(--bd-2); color: var(--text); font: 700 14.5px/1 "Archivo", sans-serif; padding: 11px 16px; border-radius: 12px; cursor: pointer; }
-
-  /* shared */
-  section, section.wrap { padding-top: 130px; }
-  .eyebrow { font: 500 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--a1); }
-  .eyebrow::before { content: "// "; opacity: .7; }
-  h2.h { font-stretch: 125%; font-weight: 800; font-size: clamp(32px, 4.8vw, 62px); line-height: 1; letter-spacing: -.03em; margin: 14px 0 16px; }
-  .lede { color: var(--mute); max-width: 60ch; font-size: 18.5px; }
-  .glass { background: var(--card); border: 1px solid var(--bd); border-radius: var(--r); }
-  .btn { display: inline-block; text-decoration: none; cursor: pointer; border: 0; border-radius: 14px; padding: 15px 26px; font: 700 16px/1 "Archivo", sans-serif; color: #1a0a06; background: var(--a1); box-shadow: 4px 4px 0 #7a2f0d; transition: transform .12s, box-shadow .12s; }
-  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #7a2f0d; }
-  .btn.ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid var(--bd-2); box-shadow: none; }
-  .btn.ghost:hover { border-color: var(--a1); box-shadow: none; transform: translateY(-1px); }
-  .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
-  .rv.in { opacity: 1; transform: none; }
-
-  /* hero */
-  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding-bottom: 70px; overflow: hidden; }
-  .hero-in { width: 100%; }
-  .hi { animation: hi .95s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--d, 0) * 120ms); }
-  @keyframes hi { from { opacity: 0; transform: translateY(40px); } }
-  .tag { display: inline-block; font: 500 12.5px var(--mono); letter-spacing: .05em; color: #f0d5c4; border: 1px solid rgba(94,230,176,.5); background: rgba(94,230,176,.08); border-radius: 999px; padding: 9px 16px; }
-  .name { font-stretch: 125%; font-weight: 800; font-size: clamp(70px, calc((min(100vw, 1320px) - 2 * clamp(20px, 4.5vw, 64px)) / 4.85), 290px); line-height: .82; letter-spacing: -.05em; margin: 22px 0 26px -.04em; text-transform: uppercase; will-change: transform, opacity; transform-origin: 0 60%; }
-  .name i { font-style: normal; color: var(--a1); -webkit-text-stroke: 0; }
-  .hero-row { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 80px); align-items: start; will-change: transform, opacity; }
-  .roles { font: 500 clamp(16px, 1.7vw, 21px) var(--mono); color: #eadfd4; min-height: 1.7em; }
-  .roles::before { content: "> "; color: var(--a1); } .roles .cur { display: inline-block; width: .55ch; height: 1.1em; background: var(--a1); vertical-align: -.18em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .hero h1 { font-size: clamp(24px, 2.8vw, 38px); font-weight: 700; line-height: 1.2; margin-top: 20px; max-width: 22ch; letter-spacing: -.015em; }
-  .hero .about { color: var(--mute); max-width: 54ch; margin-top: 14px; }
-  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
-  .facts { border-top: 1px solid var(--bd); }
-  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--bd); font-size: 15.5px; }
-  .facts div[hidden] { display: none; }
-  #vrow { align-items: center; padding: 18px 0; }
-  #vrow dd { font-stretch: 125%; font-weight: 800; font-size: clamp(40px, 5vw, 68px); line-height: 1; letter-spacing: -.04em; color: var(--a1); font-variant-numeric: tabular-nums; }
-  #vrow dt { font-size: 15px; letter-spacing: .02em; text-transform: none; }
-  .facts dt { color: var(--mute); font-family: var(--mono); font-size: 13px; padding-top: 2px; } .facts dd { font-weight: 600; }
-  .scrollcue { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); font: 500 11.5px var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .scrollcue::after { content: ""; width: 1px; height: 38px; background: var(--a1); transform-origin: top; animation: cue 1.8s ease-in-out infinite; }
-  @keyframes cue { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
-
-  /* marquee */
-  .marq { margin-top: 20px; border-block: 1px solid var(--bd); background: rgba(28,28,28,.6); overflow: hidden; white-space: nowrap; }
-  .marq div { display: inline-flex; animation: mq 46s linear infinite; } .marq:hover div { }
-  .marq span { font: 500 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #cdbfb2; padding: 16px 0; }
-  .marq span::after { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--a1); margin: 0 26px; vertical-align: 2px; }
-  @keyframes mq { to { transform: translateX(-50%); } }
-
-  /* about */
-  .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .count { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .count .c { padding: 26px 24px; transition: transform .15s, border-color .2s; } .count .c:hover { border-color: rgba(94,230,176,.5); }
-  .count b { display: block; font-stretch: 125%; font-weight: 800; font-size: clamp(40px, 5vw, 66px); line-height: 1; letter-spacing: -.03em; color: var(--a1); }
-  .count span { display: block; margin-top: 10px; font: 500 12.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-
-  /* skills */
-  .hs { position: relative; padding-top: 0; }
-  .hs-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 38px; overflow: hidden; padding-top: 60px; }
-  .hs-head { padding: 0 clamp(20px, 4.5vw, 64px); width: 100%; max-width: 1320px; margin: 0 auto; }
-  .hs-track { display: flex; gap: 20px; padding: 0 clamp(20px, 4.5vw, 64px); width: max-content; will-change: transform; }
-  .hs-track .sk { width: min(350px, 78vw); flex: none; }
-  html.no-hs .hs { height: auto !important; }
-  html.no-hs .hs-sticky { position: static; height: auto; display: block; overflow: visible; padding-top: 130px; }
-  html.no-hs .hs-track { display: grid; grid-template-columns: repeat(2, 1fr); width: auto; transform: none !important; margin-top: 40px; max-width: 1320px; margin-left: auto; margin-right: auto; }
-  html.no-hs .hs-track .sk { width: auto; }
-  .sk { padding: 24px; transition: transform .12s ease-out, border-color .2s; will-change: transform; }
-  .sk:hover { border-color: rgba(94,230,176,.55); }
-  .sk .gl { font: 700 15px var(--mono); color: var(--a1); margin-bottom: 12px; letter-spacing: .02em; }
-  .sk h3 { font-stretch: 125%; font-weight: 800; font-size: 21px; letter-spacing: -.02em; margin-bottom: 8px; }
-  .sk p { color: var(--mute); font-size: 15px; line-height: 1.55; min-height: 70px; }
-  .sk .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 18px; overflow: hidden; }
-  .sk .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--a1); transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
-  .sk.in .bar i { width: var(--w); }
-  .sk .lab { margin-top: 10px; font: 500 12px var(--mono); color: var(--mute); letter-spacing: .04em; }
-
-  .sw { transition: none; }
-  .hrv { opacity: 0; transform: translateY(34px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
-  .hrv.in { opacity: 1; transform: none; }
-
-  /* work: scroll-driven 3D gallery */
-  .tun { position: relative; height: calc(var(--n, 12) * 46vh + 100vh); padding-top: 0; }
-  .tun-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1700px; perspective-origin: 50% 58%; }
-  .tun-head { position: absolute; left: 0; right: 0; top: 92px; z-index: 5; text-align: center; pointer-events: none; }
-  .tun-head h2 { margin-top: 10px; }
-  .cam { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--R, 620px) * -1)); }
-  .pc { position: absolute; left: 50%; top: 61%; width: min(350px, 76vw); will-change: transform, opacity; backface-visibility: hidden; }
-  .tun-hud { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 5; font: 500 14px var(--mono); }
-  .tun-hud #ti { color: var(--a1); font-weight: 700; } .tun-hud #tt { min-width: 150px; }
-  .tbar { width: min(260px, 40vw); height: 3px; background: rgba(255,255,255,.16); } .tbar i { display: block; height: 100%; background: var(--a1); transform-origin: left; transform: scaleX(0); }
-  .filters { display: none; flex-wrap: wrap; gap: 10px; margin-top: 26px; pointer-events: auto; }
-  .filters button { font: 500 13.5px var(--mono); padding: 10px 18px; border-radius: 999px; border: 1px solid var(--bd-2); background: rgba(255,255,255,.04); color: var(--text); cursor: pointer; transition: border-color .15s; }
-  .filters button:hover { border-color: var(--a1); } .filters button[aria-pressed="true"] { background: var(--a1); color: #1a0a06; border-color: transparent; font-weight: 700; }
-  html:not(.no-tun) .pc { background: rgba(28,28,28,.98); }
-  html:not(.no-tun) .pc .thumb { height: 150px; }
-  html:not(.no-tun) .pc .thumb .big { font-size: clamp(32px, 3.4vw, 46px); }
-  html:not(.no-tun) .pc .pbody { padding: 16px 20px 14px; }
-  html:not(.no-tun) .pc .pbody b { font-size: 19px; margin-bottom: 6px; }
-  html:not(.no-tun) .pc .pbody span.d { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  html:not(.no-tun) .pc .pbody span.go { margin-top: 12px; }
-  html:not(.no-tun) .tun-head .lede { display: none; }
-  .tun-note { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font: 500 12.5px var(--mono); color: var(--mute); z-index: 5; padding: 0 20px; }
-  html.no-tun .tun-note { display: none; }
-  html.no-tun .tun { height: auto; }
-  html.no-tun .tun-sticky { position: static; height: auto; overflow: visible; perspective: none; max-width: 1320px; margin: 0 auto; padding: 130px clamp(20px, 4.5vw, 64px) 0; }
-  html.no-tun .tun-head { position: static; pointer-events: auto; max-width: none; margin-bottom: 8px; }
-  html.no-tun .cam { position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; margin-top: 28px; transform-style: flat; }
-  html.no-tun .pc { position: relative; left: auto; top: auto; width: auto; transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
-  html.no-tun .tun-hud { display: none; } html.no-tun .filters { display: flex; }
-  html.no-tun .pc.open { grid-column: 1 / -1; }
-
-  .proj { overflow: hidden; transition: border-color .2s, box-shadow .2s; }
-  .proj[hidden] { display: none; }
-  .proj:hover { border-color: rgba(94,230,176,.55); box-shadow: 0 16px 50px rgba(0,0,0,.5); }
-  .pt { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
-  .pt:focus-visible { outline: 2px solid var(--a1); outline-offset: -2px; }
-  .thumb { height: 190px; position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--bd); background: #1c1c1c; }
-  .thumb::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.4px); background-size: 38px 38px; opacity: .13; }
-  .thumb { align-content: center; gap: 10px; text-align: center; padding: 0 16px; }
-  .thumb .big { position: relative; font-stretch: 125%; font-weight: 800; font-size: clamp(36px, 4.6vw, 58px); line-height: 1; letter-spacing: -.04em; color: var(--a1); }
-  .thumb .sm { position: relative; font: 500 12.5px var(--mono); letter-spacing: .04em; color: var(--mute); }
-  .thumb.has-img .big, .thumb.has-img .sm { display: none; }
-  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .thumb img.pix { object-fit: contain; image-rendering: pixelated; padding: 14px; }
-  .kd { position: absolute; top: 12px; right: 12px; z-index: 2; font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: rgba(28,28,28,.82); border: 1px solid var(--bd-2); }
-  .pbody { display: block; padding: 22px 24px 20px; }
-  .pbody b { display: block; font-stretch: 125%; font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 8px; }
-  .pbody span.d { display: block; color: var(--mute); font-size: 15.5px; line-height: 1.55; }
-  .pbody span.go { display: inline-block; margin-top: 16px; font: 500 13px var(--mono); color: var(--a1); } .pbody span.go::after { content: " +"; }
-  html.no-tun .pc.open .pbody span.go::after { content: " \2013 close"; } html.no-tun .pc.open .thumb { height: 260px; }
-  .pdetail { display: none; padding: 6px 28px 34px; border-top: 1px solid var(--bd); background: rgba(28,28,28,.5); }
-  html.no-tun .pc.open .pdetail { display: block; }
-
-  /* detail text (shared by card + sheet) */
-  .pb { max-width: 940px; padding-top: 22px; }
-  .pb .lede { font-size: 20px; line-height: 1.55; color: var(--text); margin-bottom: 14px; max-width: 58ch; }
-  .pb .stk { color: var(--a1); font: 500 13px var(--mono); margin-bottom: 8px; }
-  .pb h4 { font-stretch: 125%; font-weight: 800; font-size: 20px; letter-spacing: -.02em; margin: 40px 0 14px; }
-  .pb h5 { font-weight: 800; font-size: 17.5px; margin: 26px 0 8px; }
-  .pb p { color: #d2c9d8; margin-bottom: 14px; max-width: 72ch; line-height: 1.65; }
-  .pb ul, .pb ol { margin: 0 0 18px 22px; color: #d2c9d8; max-width: 72ch; } .pb li { margin-bottom: 7px; }
-  .pb strong { color: var(--text); } .pb a { color: var(--a1); text-underline-offset: 3px; }
-  .pb code { font: 400 .86em var(--mono); background: rgba(255,255,255,.07); padding: 2px 7px; border-radius: 6px; color: #c9f5e2; }
-  .pb pre { background: #1c1c1c; border: 1px solid var(--bd); border-radius: 12px; padding: 16px 18px; overflow: auto; font-size: 13.5px; margin: 14px 0 20px; line-height: 1.55; }
-  .pb pre code { background: none; padding: 0; color: #e6e6e6; }
-  .pb .tbl { overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--bd); border-radius: 12px; }
-  .pb table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 14.5px; }
-  .pb th { text-align: left; font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding: 11px 14px; border-bottom: 1px solid var(--bd); background: rgba(255,255,255,.03); }
-  .pb td { padding: 11px 14px; border-bottom: 1px solid var(--bd); vertical-align: top; color: #d2c9d8; } .pb tr:last-child td { border-bottom: 0; }
-  .pb td:first-child { color: var(--text); font-weight: 600; }
-  .pb details { border: 1px solid var(--bd); border-radius: 12px; margin-bottom: 10px; background: rgba(255,255,255,.025); }
-  .pb summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 18px; font-weight: 700; font-size: 16.5px; position: relative; }
-  .pb summary::-webkit-details-marker { display: none; } .pb summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--a1); font: 500 22px var(--mono); }
-  .pb details[open] summary::after { content: "\2013"; } .pb details .body { padding: 0 18px 8px; }
-
-  /* sheet (project details in gallery mode) */
-  dialog#sheet { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--text); }
-  dialog#sheet::backdrop { background: rgba(28,28,28,.84); }
-  .sheet-in { position: absolute; left: 50%; top: 5vh; bottom: 0; transform: translateX(-50%); width: min(1040px, 96vw); background: var(--card-2); border: 1px solid var(--bd-2); border-bottom: 0; border-radius: 22px 22px 0 0; overflow: auto; padding: 0 clamp(20px, 4vw, 48px) 70px; }
-  .sheet-top { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0 14px; background: var(--card-2); border-bottom: 1px solid var(--bd); }
-  .sheet-top b { font-stretch: 125%; font-weight: 800; font-size: clamp(22px, 3vw, 34px); letter-spacing: -.03em; } .sheet-top small { display: block; font: 500 12px var(--mono); color: var(--a1); letter-spacing: .1em; text-transform: uppercase; }
-  dialog[open] .sheet-in { animation: up .45s cubic-bezier(.2,.8,.2,1); } @keyframes up { from { transform: translate(-50%, 40px); opacity: 0; } }
-
-  /* services */
-  .svc-grid { margin-top: 44px; padding-bottom: 30px; }
-  .svc { position: sticky; top: calc(104px + var(--i, 0) * 20px); display: grid; grid-template-columns: 1.05fr 1.6fr; gap: 40px; align-items: center; margin-bottom: 28px; padding: 32px 36px; background: var(--card-2); transform-origin: 50% 0; will-change: transform, opacity; }
-  .svc h3 { font-stretch: 125%; font-weight: 800; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.025em; line-height: 1.05; }
-  .svc .m { margin-top: 12px; font: 500 12px var(--mono); color: #d7c8bb; letter-spacing: .03em; }
-  .svc p { color: #cfc6d6; font-size: 16.5px; }
-  .svc a { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--a1); text-decoration: none; font-size: 15px; } .svc a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-  /* downloads */
-  .dl-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 30px; }
-  .dl-hint { color: var(--mute); font: 500 13.5px var(--mono); }
-  .dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; margin-top: 34px; }
-  .dl { padding: 26px; display: flex; flex-direction: column; transition: border-color .2s, transform .15s; }
-  .dl:hover { border-color: rgba(94,230,176,.55); transform: translateY(-3px); }
-  .dl-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .dl-h h3 { font-stretch: 125%; font-weight: 800; font-size: 24px; letter-spacing: -.025em; line-height: 1.05; }
-  .dl-h span { font: 500 12px var(--mono); color: var(--a1); border: 1px solid rgba(94,230,176,.45); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-  .dl p { color: #cfc6d6; font-size: 16px; margin: 14px 0 16px; flex: 1; }
-  .dl .cmds { font: 500 13px var(--mono); color: #c9f5e2; line-height: 1.7; word-spacing: .4em; }
-  .dl .opt { margin-top: 10px; font: 500 12.5px var(--mono); color: var(--mute); }
-  .dl-f { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--bd); }
-  .dl-f small { font: 500 12.5px var(--mono); color: var(--mute); }
-  .dl-cta { display: flex; justify-content: space-between; align-items: center; gap: 22px; flex-wrap: wrap; padding: 26px 30px; margin-top: 22px; border-color: rgba(94,230,176,.35); }
-  .dl-cta b { display: block; font-stretch: 125%; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
-  .dl-cta span { color: var(--mute); }
-
-  /* thank-you popup */
-  .thanks { position: fixed; inset: 0; z-index: 97; display: grid; place-items: center; padding: 20px; background: rgba(28,28,28,.55); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
-  .thanks.on { opacity: 1; visibility: visible; }
-  .thanks-card { position: relative; width: min(440px, 100%); padding: 34px 32px 30px; text-align: center; background: var(--card-2); border-color: rgba(94,230,176,.55); transform: translateY(26px) scale(.96); transition: transform .4s cubic-bezier(.2,.9,.3,1.2); }
-  .thanks.on .thanks-card { transform: none; }
-  .thanks-card small { font: 700 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--a1); }
-  .thanks-card h3 { font-stretch: 125%; font-weight: 800; font-size: 40px; letter-spacing: -.03em; line-height: 1; margin: 10px 0 14px; }
-  .thanks-card p { color: #d2c9d8; font-size: 16px; }
-  .thanks-card .thanks-sub { margin-top: 10px; color: var(--mute); font-size: 15px; }
-  .thanks-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
-  .thanks-btns .btn { width: 100%; text-align: center; } .thanks-btns .pill { width: 100%; }
-  .thanks-x { position: absolute; top: 12px; right: 14px; background: none; border: 0; color: var(--mute); font: 600 13px "Archivo", sans-serif; cursor: pointer; padding: 6px 8px; }
-  .thanks-x:hover { color: var(--text); }
-
-  /* review */
-  .rev { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(28px, 5vw, 70px); padding: clamp(28px, 4vw, 56px); margin-top: 44px; border-color: rgba(94,230,176,.35); }
-  .rev .st b { display: block; font-stretch: 125%; font-weight: 800; font-size: clamp(56px, 7vw, 104px); line-height: .9; letter-spacing: -.04em; color: var(--a1); }
-  .rev .st span { display: block; margin-top: 14px; color: var(--mute); max-width: 26ch; font-size: 15.5px; }
-  .rev blockquote { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.5; font-weight: 400; letter-spacing: -.005em; }
-  .rev figcaption { margin-top: 28px; display: flex; gap: 6px 16px; align-items: baseline; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--bd); }
-  .rev figcaption strong { font-stretch: 125%; font-weight: 800; font-size: 22px; } .rev figcaption span { font: 500 13px var(--mono); color: var(--mute); }
-
-  /* timeline */
-  .tl { position: relative; max-width: 900px; margin-top: 50px; padding-left: 62px; }
-  .tl::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: rgba(255,255,255,.1); }
-  .tl .fill { position: absolute; left: 19px; top: 8px; width: 3px; height: 0; border-radius: 3px; background: var(--a1); }
-  .tl-i { position: relative; margin-bottom: 22px; padding: 22px 26px; }
-  .tl-i::before { content: ""; position: absolute; left: -52px; top: 28px; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 3px solid rgba(255,255,255,.25); transition: border-color .3s, background .3s; }
-  .tl-i.on::before { border-color: var(--a1); background: var(--a1); }
-  .tl-i small { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--a1); }
-  .tl-i h3 { font-stretch: 125%; font-weight: 800; font-size: 24px; letter-spacing: -.02em; margin: 6px 0 8px; } .tl-i p { color: #cfc6d6; max-width: 62ch; }
-
-  /* costs / faq / contact */
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
-  .box { padding: clamp(24px, 3vw, 36px); }
-  .box h3 { font-stretch: 125%; font-weight: 800; font-size: 24px; letter-spacing: -.02em; margin-bottom: 16px; }
-  .box p { color: #d2c9d8; margin-bottom: 14px; }
-  .box ul { list-style: none; display: grid; gap: 12px; } .box li { padding-left: 24px; position: relative; color: #d2c9d8; font-size: 16px; }
-  .box li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 3px; background: var(--a1); } .box li b { color: var(--text); }
-  .box a { color: var(--a1); text-underline-offset: 3px; }
-  .box table { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 8px; }
-  .box th { text-align: left; font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding: 0 12px 10px 0; border-bottom: 1px solid var(--bd-2); }
-  .box td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--bd); vertical-align: top; color: #d2c9d8; } .box td:first-child { color: var(--text); font-weight: 700; white-space: nowrap; }
-  .note { color: var(--mute); font-size: 15px; margin-top: 12px; }
-  .faq { display: grid; gap: 12px; margin-top: 40px; max-width: 920px; }
-  .faq details { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; transition: border-color .2s; } .faq details[open] { border-color: rgba(94,230,176,.5); }
-  .faq summary { cursor: pointer; list-style: none; padding: 20px 56px 20px 24px; font-weight: 700; font-size: 18px; position: relative; }
-  .faq summary::-webkit-details-marker { display: none; } .faq summary::after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); color: var(--a1); font: 500 26px var(--mono); }
-  .faq details[open] summary::after { content: "\2013"; } .faq details p { padding: 0 24px 24px; color: #d2c9d8; max-width: 72ch; }
-  .ct { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; margin-top: 40px; align-items: start; }
-  .ct .big { padding: clamp(26px, 3.4vw, 46px); border-color: rgba(94,230,176,.4); }
-  .handle { display: flex; justify-content: space-between; align-items: center; gap: 18px; width: 100%; margin-top: 26px; padding: 22px 26px; border: 0; border-radius: 18px; background: var(--a1); color: #1a0a06; cursor: pointer; text-align: left; font-family: inherit; box-shadow: 6px 6px 0 #7a2f0d; transition: transform .12s, box-shadow .12s; }
-  .handle:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #7a2f0d; }
-  .handle .hn { font-stretch: 125%; font-weight: 800; font-size: clamp(32px, 4.6vw, 58px); letter-spacing: -.03em; line-height: 1; }
-  .handle .hc { font: 700 12.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 2px solid #1a0a06; border-radius: 10px; padding: 8px 12px; white-space: nowrap; }
-  .hint2 { color: var(--mute); margin-top: 16px; font-size: 15px; }
-  .list { list-style: none; } .list li { padding: 15px 0; border-bottom: 1px solid var(--bd); color: #d2c9d8; } .list li:first-child { border-top: 1px solid var(--bd); } .list b { color: var(--text); }
-  .links { margin-top: 26px; display: grid; gap: 10px; }
-  .links a { display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 16px 20px; border-radius: 14px; border: 1px solid var(--bd); background: rgba(255,255,255,.03); font-weight: 700; transition: border-color .15s, transform .15s; }
-  .links a:hover { border-color: var(--a1); transform: translateX(4px); } .links a span { color: var(--mute); font: 500 13px var(--mono); }
-  footer { margin-top: 110px; border-top: 1px solid var(--bd); padding: 34px 0 60px; color: var(--mute); font-size: 14.5px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
-  @media (max-width: 1100px) { html.no-hs .hs-track, html.no-tun .cam { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 1180px) { .nav ul { gap: 5px; } .nav ul a, .nav ul button { padding: 8px 11px; font-size: 13.5px; } .logo { font-size: 18px; } }
-  @media (max-width: 920px) {
-    .hero-row, .about-grid, .rev, .grid2, .ct { grid-template-columns: 1fr; }
-    .svc { grid-template-columns: 1fr; gap: 14px; }
-    .nav ul { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--card-2); border: 1px solid var(--bd-2); border-radius: 18px; padding: 10px; gap: 6px; }
-    .nav[data-open="true"] ul { display: flex; } .nav ul a, .nav ul button { padding: 14px 16px; font-size: 16px; } .menu { display: block; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --night-1: #0b1424; }
   }
-  @media (max-width: 640px) {
-    body { font-size: 16px; } section, section.wrap { padding-top: 90px; } html.no-tun .tun-sticky { padding-top: 90px; }
-    .name { font-size: calc((100vw - 40px) / 4.85); } .scrollcue { display: none; } .facts div { grid-template-columns: 92px 1fr; }
-    html.no-hs .hs-track, html.no-tun .cam { grid-template-columns: 1fr; } .svc { position: static; grid-template-columns: 1fr; padding: 24px 22px; gap: 14px; } .sk p { min-height: 0; } .count { gap: 12px; } .count .c { padding: 20px 18px; }
-    html.no-tun .pc.open .thumb { height: 200px; } .pdetail { padding: 4px 18px 26px; } .pb .lede { font-size: 18px; } .pb table { min-width: 420px; }
-    .tl { padding-left: 46px; } .tl::before, .tl .fill { left: 13px; } .tl-i { padding: 18px 18px; } .tl-i::before { left: -41px; width: 15px; height: 15px; }
-    .handle { padding: 16px 18px; } .handle .hn { font-size: 10.4vw; } .handle .hc { font-size: 11px; padding: 6px 9px; }
-    .box td:first-child { white-space: normal; } 
+  :root[data-theme="dark"] { --night-1: #0b1424; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(#0b1424, #162a4a 70%, #0b1424);
+    color: var(--ice);
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    line-height: 1.9;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } .sk .bar i { width: var(--w); } }
-</style>
-<link rel="stylesheet" href="assets/plain.css">
-<style>
-.embed{max-width:1040px;margin:0 auto;padding:40px 16px 8px;border-top:1px solid #2c2c2c}
-.embed-h{font-size:22px;font-weight:700;margin:0 0 14px;color:#f2f2f2}
-.embed-f{display:block;width:100%;min-height:200px;border:1px solid #2c2c2c;border-radius:14px;background:#171717}
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: #060c18;
+    border-bottom: 4px solid #3a6fa8;
+    text-align: center;
+    padding: 10px 8px;
+  }
+  nav a {
+    color: var(--ice); text-decoration: none; margin: 0 10px;
+    font-size: 10px;
+  }
+  nav a:hover, nav a[aria-current="page"] { color: var(--gold); }
+  [data-view][hidden] { display: none; }
+  .view-title { text-align: center; padding: 34px 0 0; }
+  .view-title h1 { font-size: clamp(26px, 6vw, 44px); }
+  main { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 16px; }
+  .hero { text-align: center; padding: 40px 0 10px; }
+  .kicker { color: var(--accent); margin-bottom: 14px; }
+  h1 {
+    font-weight: normal;
+    font-size: clamp(38px, 9vw, 72px);
+    margin: 0 0 14px;
+    color: var(--snow);
+    text-shadow: 4px 4px 0 #3a6fa8, 6px 6px 0 #0b1424;
+    letter-spacing: 2px;
+  }
+  .tagline { color: var(--accent); margin: 0 0 20px; }
+  .skin-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    margin: 20px 0 0;
+  }
+  .skin {
+    position: relative;
+    width: 200px; height: 290px;
+    border: 4px solid var(--border);
+    background: radial-gradient(circle at 50% 85%, #2b4f80 0 22%, var(--panel-2) 60%);
+    perspective: 900px;
+    cursor: grab;
+    touch-action: pan-y; /* sideways drag turns the model, up/down still scrolls */
+    user-select: none;
+  }
+  .skin.dragging { cursor: grabbing; }
+  .skin-hint { color: var(--muted); font-size: 8px; margin-top: 8px; }
+  .model, .model div { position: absolute; transform-style: preserve-3d; }
+  .model { left: 50%; top: 50%; }
+  .face {
+    background-image: url("assets/skin.png");
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    backface-visibility: hidden;
+  }
+  .limb.swing-a { animation: swing 2.4s ease-in-out infinite; }
+  .limb.swing-b { animation: swing 2.4s ease-in-out infinite reverse; }
+  @keyframes swing { 0%, 100% { transform: var(--at) rotateX(14deg); } 50% { transform: var(--at) rotateX(-14deg); } }
+  @media (prefers-reduced-motion: reduce) { .limb.swing-a, .limb.swing-b { animation: none; } }
+  .panel {
+    position: relative; z-index: 1;
+    background: var(--panel);
+    border: 4px solid var(--border);
+    box-shadow: inset 0 0 0 3px #2b4f80, 0 6px 0 #050a14;
+    padding: 22px;
+    margin: 28px 0;
+  }
+  .panel::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 14px;
+    background: repeating-linear-gradient(90deg, var(--snow) 0 18px, transparent 18px 30px);
+  }
+  h2 { font-weight: normal; font-size: 14px; color: var(--snow); margin: 0 0 14px; text-shadow: 2px 2px 0 #3a6fa8; }
+  p { margin: 0 0 12px; }
+  .tag {
+    display: inline-block;
+    background: var(--night-1);
+    border: 3px solid var(--border);
+    padding: 6px 10px;
+    margin: 4px 4px 4px 0;
+    color: var(--accent);
+  }
+  .tag.gold { color: var(--gold); }
+  ul { list-style: none; padding: 0; margin: 0 0 8px; }
+  li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; margin-bottom: 10px; }
+  li .tag { margin: 4px 0; }
+  .btn {
+    display: inline-block;
+    background: #3a6fa8;
+    color: var(--snow);
+    border: 4px solid var(--border);
+    padding: 10px 14px;
+    margin: 6px 6px 0 0;
+    text-decoration: none;
+    box-shadow: inset -4px -4px 0 #224a78;
+  }
+  .btn:hover { background: #4d86c4; }
+  .btn.alt { background: #1d3760; box-shadow: inset -4px -4px 0 #0b1424; }
+  .vouch {
+    background: var(--panel-2);
+    border: 4px solid var(--border);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .vouch-head { color: var(--gold); margin-bottom: 8px; font-size: 10px; }
+  .vouch blockquote {
+    margin: 0;
+    font-family: system-ui, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #e6f1ff;
+    white-space: pre-line;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 9px; padding: 8px 0 30px; position: relative; z-index: 1; }
+  @media (max-width: 600px) {
+    body { font-size: 10px; }
+    .panel { padding: 14px; }
+    nav a { margin: 0 6px; }
+  }
+  @media (max-width: 380px) {
+    nav a { margin: 0 4px; font-size: 9px; }
+  }
 </style>
 </head>
 <body>
-<canvas id="neb" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><canvas id="bgfx" aria-hidden="true"></canvas>
-<div id="wipe" aria-hidden="true"></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
+<nav>
+  <a href="#home">Home</a>
+  <a href="#roles">Roles</a>
+  <a href="#vouches">Vouches</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-<header class="nav" id="nav">
-  <a class="logo" href="#top"><b>F</b>fresh.</a>
-  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuList">Menu</button>
-  <ul id="menuList">
-    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li>
-    <li><a href="#reviews">Reviews</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li><li><a class="cur" href="#contact">Contact</a></li>
-  </ul>
-</header>
-
-<main id="top">
-  <section class="hero wrap" id="hero">
-    <div class="hero-in">
-      <img class="banner" src="assets/img/banner.webp" alt="">
-      <img class="pfp" src="assets/img/pfp.webp" alt="fresh">
-      <div class="name" id="wordmark">Hello, I'm fresh</div>
-      <div class="hero-row" id="heroRow">
-        <div>
-          <div class="roles" aria-label="Minecraft developer"><span id="rt">Minecraft developer</span></div>
-          <p class="about">I build Java plugins for Paper 1.21, Skript tooling, Discord bots and storefronts, built to order by one developer. Working demo first, then I iterate until it feels right.</p>
-          <div class="cta"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
-          <div class="links"><a href="https://github.com/Freshy46">GitHub</a><a href="https://www.tiktok.com/@fresh4664">TikTok</a><a href="https://steamcommunity.com/profiles/76561198789042912">Steam</a><a href="https://open.spotify.com/user/31f23ugsctwdxtrzavauar3mbm3q">Spotify</a><a href="#p-jarvis">JARVIS</a></div>
-        </div>
-        <dl class="facts">
-          <div><dt>Writes</dt><dd>Java 21 · Paper API</dd></div>
-          <div><dt>Also</dt><dd>Skript · discord.js · Stripe · vanilla JS</dd></div>
-          <div><dt>Reach me</dt><dd>Discord fresh46_</dd></div>
-          <div id="vrow" hidden><dt>visits</dt><dd id="vc"></dd></div>
-        </dl>
-      </div>
-    </div>
-  </section><div class="scrollcue" aria-hidden="true"></div>
-
-  <div class="marq" aria-hidden="true"><div id="mq"></div></div>
-
-  <section id="about" class="wrap">
-    <div class="about-grid">
-      <div class="rv">
-        <span class="eyebrow">About</span>
-        <h2 class="h hrv">I build things to order.</h2>
-        <p class="lede" data-scrub>Server plugins, mods, texture packs and Discord bots. Most of what's on this site started as someone asking for something that didn't exist yet, including a combat system I'd never built anything like before, which had a working demo four hours later.</p>
-      </div>
-      <div class="count rv">
-        <div class="glass c tilt"><b data-to="12">0</b><span>Things shipped</span></div>
-        <div class="glass c tilt"><b data-to="124">0</b><span>Classes in AegisStaff</span></div>
-        <div class="glass c tilt"><b data-to="222">0</b><span>Tools behind JARVIS</span></div>
-        <div class="glass c tilt"><b data-to="4">0</b><span>Hours to a first demo</span></div>
-      </div>
+<main>
+  <div data-view="home">
+  <section class="hero">
+    <div class="kicker">Staff &amp; developer portfolio</div>
+    <h1>fresh</h1>
+    <p class="tagline">Developer, moderator and staff manager</p>
+    <div class="skin-wrap">
+      <div class="skin" id="skin" role="img" aria-label="3D model of fresh's Minecraft skin"><div class="model" id="model"></div></div>
+      <div class="skin-hint">Drag to turn</div>
     </div>
   </section>
 
-  <section id="skills" class="hs">
-    <div class="hs-sticky">
-      <div class="hs-head">
-        <span class="eyebrow">Skills</span>
-        <h2 class="h hrv">What I work with.</h2>
-        <p class="lede">The bar on each card isn't a self-rating. It's how many of my 12 projects it shows up in. Keep scrolling and the row moves.</p>
-      </div>
-      <div class="hs-track" id="sk"></div>
-    </div>
+  <section class="panel" id="about">
+    <h2>ABOUT</h2>
+    <p>I build plugins, fix errors and help keep Minecraft servers running fairly. I've worked on the staff side of several servers and enjoy helping players and new staff get things right.</p>
+    <a class="btn" href="#roles">My roles</a>
+    <a class="btn alt" href="#vouches">Vouches</a>
+    <a class="btn alt" href="#contact">Contact</a>
   </section>
-
-  <section id="work" class="tun">
-    <div class="tun-sticky">
-      <div class="tun-head">
-        <span class="eyebrow">Selected work</span>
-        <h2 class="h hrv">Things I've shipped.</h2>
-        <p class="lede" id="tunhint">Filter, then open any card to see how it works.</p>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="plugin">Plugins</button><button aria-pressed="false" data-f="skript">Skript</button><button aria-pressed="false" data-f="ai">AI</button><button aria-pressed="false" data-f="web">Front-end</button>
-        </div>
-      </div>
-      <div class="cam" id="cam"></div>
-      <div class="tun-note" aria-hidden="true">Scroll to spin the wheel. Click a card to bring it forward, click it again to open it.</div>
-      <div class="tun-hud" aria-hidden="true"><span id="ti">01</span><span id="tt">JARVIS</span><div class="tbar"><i id="tb"></i></div></div>
-    </div>
-  </section>
-
-  
-  <section id="services" class="wrap">
-    <span class="eyebrow">Services</span>
-    <h2 class="h hrv">Built to order.</h2>
-    <p class="lede">Small jobs and whole systems, agreed before I start.</p>
-    <div class="svc-grid" id="svc"></div>
-  </section>
-
-  <section id="reviews" class="wrap">
-    <span class="eyebrow">Reviews</span>
-    <h2 class="h hrv">What clients say.</h2>
-    <figure class="glass rev rv">
-      <div>
-        <blockquote data-scrub>I asked this guy to make me a plugin, which at the time he had never made something so combat based and difficult to produce before. despite this the guy put out the first demo within 4 hours- Which he listens to feedback and improves stuff off of, great guy to work with and quite friendly to talk to. Very talented at his work, something like this can pull off great comparisons against some of the top smp mods in minecraft like bliss, this thing comes really close alongside the quality of bliss and still bliss took ages to develop along with multiple devs, this was a one man army developing this. He's great at his work and I really would recommend him!</blockquote>
-        <figcaption><strong>Ìçêsîxê</strong><span>Client · Crysgear</span></figcaption>
-      </div>
-    </figure>
-  </section>
-
-  <section class="wrap vouch-sec" id="vouches">
-  <h2>Vouches</h2>
-  <p class="sub">What people have said about working with me, from Discord.</p>
-  <div class="vouch-grid">
-    <figure class="vouch"><blockquote>Fresh is a active kind and helpful developer and staff in general. He was staff for around a month before the server got shut due to me losing access to my old discord account. In that short month he was always active and making sure the community was having fun and constantly pushing updates. After a while I let him become a staff manager as well as a developer because I felt like he could do a good job of making sure the staff were okay. He proved himself quickly and everytime we hired a new staff he would make sure they understood everything well and if they needed any help he was there for them instantly no matter the task. When it comes down to actual players he was always making sure any reports or tickets in general were taken care of.</blockquote><figcaption><b>frezimush</b> · Discord</figcaption></figure>
-    <figure class="vouch"><blockquote>You should choose fresh as dev or staff over other applicants because hes a very active and kind staff member. He has alot of experience when it comes to deving, he knows how to do alot fx how to make plugins, skripts, fix errors or issues. He is also very calm when someone is being rude or threatning him. Main reasons you should choose him. Hes active. He is very, dedicated with servers he gets staff on, He is very kindhearted.</blockquote><figcaption><b>Joey</b> · Discord</figcaption></figure>
-    <figure class="vouch"><blockquote>I chose fresh over other staff as his application stood out to me, he was kind responsive and always willing to assist players no matter what the issue was. He was a dev on my server for around 2 months before I made him manager then co owner due to his amount of experience and knowledge of network like servers. There was a situation where a player had gotten his ip and was trying to blackmail him but he remained calm and didn't make a mistake and ignored the player. So the main reasons you should choose him as dev or staff is: his activeness, his dedication, knowledge, kindness and his massive sense of community.</blockquote><figcaption><b>hydao</b> · Discord</figcaption></figure>
   </div>
-</section>
 
-<section id="process" class="wrap">
-    <span class="eyebrow">Process</span>
-    <h2 class="h hrv">How I work.</h2>
-    <p class="lede">You always get something runnable early. Not a progress update. An actual jar you can drop on a test server and click around in.</p>
-    <div class="tl" id="tl">
-      <div class="fill" id="tlfill"></div>
-      <div class="glass tl-i"><small>Step 1</small><h3>Talk</h3><p>You tell me what you want. Not a spec, what it should feel like to the player using it. I'll tell you honestly if it's a bad idea, or if a plugin that already exists does the job.</p></div>
-      <div class="glass tl-i"><small>Step 2</small><h3>Scope</h3><p>I come back with what I'd build, what's in and what's out, and a price. Nothing starts until you've agreed to both.</p></div>
-      <div class="glass tl-i"><small>Step 3</small><h3>Demo early</h3><p>You get something you can actually run and click as soon as there's anything worth showing, not at the end.</p></div>
-      <div class="glass tl-i"><small>Step 4</small><h3>Iterate</h3><p>You play it, you tell me what's wrong, I change it. This is the part that makes the difference and I don't rush it.</p></div>
-      <div class="glass tl-i"><small>Step 5</small><h3>Ship</h3><p>Built jar, config, and documentation written so your staff can actually use it.</p></div>
-    </div>
-    <div class="grid2">
-      <div class="glass box"><h3>What you get</h3><ul>
-        <li><b>Documentation that isn't an afterthought.</b> Every config option explained, including the ones where the obvious change is the wrong one.</li>
-        <li><b>Config you don't have to fight.</b> Where it makes sense the setup lives in an in-game menu instead of a YAML file. KyronCrates has no config worth opening.</li>
-        <li><b>Built for a live server.</b> Crash-safe, dupe-resistant, and tested against the awkward paths, not just the happy one.</li>
-        <li><b>Straight answers.</b> If something will take longer than I said, you hear it from me first.</li></ul></div>
-      <div class="glass box"><h3>How long it takes</h3>
-        <table><thead><tr><th>Size</th><th>First runnable</th><th>Finished</th></tr></thead><tbody><tr><td>A script</td><td>Within the hour</td><td>Same day</td></tr><tr><td>A single-purpose plugin</td><td>A few hours</td><td>A day or two</td></tr><tr><td>A system</td><td>Same day</td><td>A few days</td></tr></tbody></table>
-        <p class="note">The variable is never the building, it's the iteration. A fixed spec ships quickly. "Build it and we'll see how it feels" takes as long as it takes to feel right, which is usually the correct choice for anything players will touch every day.</p></div>
-      <div class="glass box"><h3>What it costs</h3>
-        <p>I quote per job rather than publishing a rate card, because a rate card is wrong for almost every job. Tell me what you want and you get a number before anything starts. No hourly meter running, no bill that grows while you're not looking.</p>
-        <table><thead><tr><th>What</th><th>Why it moves the price</th></tr></thead><tbody>
-          <tr><td>Size</td><td>One command is an evening. A system with its own database, GUIs and forty commands is not.</td></tr>
-          <tr><td>State</td><td>Anything that remembers between restarts needs storage designing, and storage is where the hard bugs live.</td></tr>
-          <tr><td>Custom items</td><td>Models, textures or a resource pack are a separate piece of work.</td></tr>
-          <tr><td>Interfaces</td><td>An in-game editor is far more work than a config file, and far better to use.</td></tr>
-          <tr><td>Hostility</td><td>FFA or anarchy servers need dupe-resistance and crash-safety a private SMP doesn't.</td></tr>
-          <tr><td>Iteration</td><td>A fixed spec is cheaper than "build it and we'll see". Both are fine.</td></tr></tbody></table>
-        <p class="note">If an existing free plugin already does what you need, I'll tell you that instead of quoting.</p></div>
-      <div class="glass box"><h3>Paying</h3>
-        <p>Full payment up front, once we've agreed the scope and the number. Nothing starts before that, and the price doesn't move afterwards unless you ask for something that wasn't in the scope.</p>
-        <p>That asks you to trust someone you've probably not worked with, so here's what you can check before you send anything:</p>
-        <ul><li><b>Download something I made and run it.</b> The Downloads tab has five plugins you can try on your own test server.</li>
-          <li><b>Read the source.</b> It's on <a href="https://github.com/Freshy46">GitHub</a>.</li>
-          <li><b>Read what a client said</b> after commissioning a combat system. <a href="#reviews">The review is unedited.</a></li>
-          <li><b>Look at the detail on this site.</b> Every project explains how the thing actually works, because I built it and can.</li></ul></div>
+  <div data-view="roles" hidden>
+  <div class="view-title"><h1>Roles</h1></div>
+  <section class="panel" id="roles">
+    <ul>
+      <li><span class="tag gold">SENIOR HELPER</span><span>NostalgiaSMP (formerly OG DonutSMP)</span></li>
+      <li><span class="tag gold">MODERATOR</span><span>Orbital FFA, ~80 players, ~2,500 Discord members</span></li>
+      <li><span class="tag">HEAD DEVELOPER</span><span>Poka Network, 100–350 players</span></li>
+      <li><span class="tag">DEVELOPER</span><span>Space SMP</span></li>
+      <li><span class="tag gold">STAFF MANAGER</span><span>Kyron SMP</span></li>
+      <li><span class="tag gold">OWNER</span><span>Own server, ~30 players</span></li>
+      <li><span class="tag gold">MODERATOR</span><span>Firex SMP, 300+ players</span></li>
+    </ul>
+    <div>
+      <a class="btn" href="https://discord.gg/nostalgiasmp" target="_blank" rel="noopener">NostalgiaSMP Discord</a>
+      <a class="btn alt" href="https://discord.gg/orbitalffa" target="_blank" rel="noopener">Orbital FFA Discord</a>
     </div>
   </section>
+  </div>
 
-  <section id="faq" class="wrap">
-    <span class="eyebrow">FAQ</span>
-    <h2 class="h hrv">Asked, answered.</h2>
-    <div class="faq">
-      <details><summary>Do I get the source code?</summary><p>Yes, on request. You paid for it. Some clients only ever want the jar and the config, which is fine, but the source is yours if you want it and I won't hold it back as leverage.</p></details>
-      <details><summary>What if it breaks after you've delivered it?</summary><p>If it's a bug in what I built, I fix it. That isn't a support contract with a time limit on it. It's just that shipping something broken and walking away isn't delivering. New features, or making it work on a version that came out later, are new work. The line is simple: if it never did what we agreed, that's mine. If you want it to do something else, that's a new job.</p></details>
-      <details><summary>How many revisions do I get?</summary><p>There's no counter. Iteration is step four of how I work and it's the part that decides whether the thing is good, so I'm not going to charge you per opinion. What does change the price is scope. Rebalancing an ability ten times is iteration. Deciding halfway through that it also needs a GUI and a database is a different plugin, and I'll say so before doing it rather than after.</p></details>
-      <details><summary>Can you work with a plugin I already have?</summary><p>Usually. Building on top of another plugin's API is normal. The Skript tooling on this site drives KyronCrates through its own commands rather than reimplementing it, which is exactly this. What I can't promise is modifying a paid plugin I don't have the source to. Tell me what you're running and I'll tell you honestly whether it's possible.</p></details>
-      <details><summary>What do you need from me to start?</summary><p>Your server software and version, roughly how many players it needs to hold, and a description of what the feature should feel like to the person using it. Not a spec. I'd rather hear "crates should feel like opening something, not clicking a chest" than a list of methods. If you have a competing plugin you like parts of, say which parts. That's usually the fastest way to understand what you actually want.</p></details>
-      <details><summary>Will it slow my server down?</summary><p>It shouldn't, and that's a design constraint rather than an afterthought. Things that run on every block break or every tick get treated differently from things that run when someone types a command. Fresh's Sus and Crysgear both explain where that mattered and what it cost. If you're already running badly before I start, I'll tell you that too. A new plugin isn't going to fix an overloaded server.</p></details>
+  <div data-view="vouches" hidden>
+  <div class="view-title"><h1>Vouches</h1></div>
+  <section class="panel" id="vouches">
+
+    <div class="vouch">
+      <div class="vouch-head">Joey, Owner</div>
+      <blockquote>You should choose fresh as dev or staff over other applicants because hes a very active and kind staff member. He has alot of experience when it comes to deving, he knows how to do alot fx how to make plugins, skripts, fix errors or issues. He is also very calm when someone is being rude or threatning him. Main reasons you should choose him. Hes active. He is very dedicated with servers he gets staff on, He is very kindhearted.</blockquote>
+    </div>
+
+    <div class="vouch">
+      <div class="vouch-head">Hydao, Head developer</div>
+      <blockquote>I chose fresh over other staff as his application stood out to me, he was kind responsive and always willing to assist players no matter what the issue was. He was a dev on my server for around 2 months before I made him manager then co owner due to his amount of experience and knowledge of network like servers. There was a situation where a player had gotten his ip and was trying to blackmail him but he remained calm and didn't make a mistake and ignored the player. So the main reasons you should choose him as dev or staff is: his activeness, his dedication, knowledge, kindness and his massive sense of community.</blockquote>
+    </div>
+
+    <div class="vouch">
+      <div class="vouch-head">frezimush, Manager</div>
+      <blockquote>Fresh is a active kind and helpful developer and staff in general. He was staff for around a month before the server got shut due to me losing access to my old discord account. In that short month he was always active and making sure the community was having fun and constantly pushing updates. After a while I let him become a staff manager as well as a developer because I felt like he could do a good job of making sure the staff were okay. He proved himself quickly and everytime we hired a new staff he would make sure they understood everything well and if they needed any help he was their for them instantly no matter the task. When it comes down to actual players he was always making sure any reports or tickets in general were taken care of.</blockquote>
+    </div>
+
+    <div class="vouch">
+      <div class="vouch-head">SQUASHY | SPACEY, Founder/owner</div>
+      <blockquote>I highly recommend choosing Fresh over other applicants. He's a very active, dedicated, and trustworthy person who genuinely cares about the server and its community. He's experienced, responsible, and always willing to help others whenever needed. He knows how to handle situations calmly and professionally, even when dealing with difficult or disrespectful people. He's also hardworking, mature, and takes his responsibilities seriously. The main reasons you should choose him are his activity, dedication, experience, and kindness. I genuinely believe he'd be a great addition to the staff team, and I can confidently vouch for him.</blockquote>
+    </div>
+
+    <div class="vouch">
+      <div class="vouch-head">sammy, Staff manager</div>
+      <blockquote>I can confidently vouch for Fresh, as they previously held an Admin/Staff Manager position in our server a couple of months ago. During their time as a member of the staff team, they demonstrated great leadership skills, professionalism and dedication towards their responsibilities. They were someone who could be relied upon to handle situations maturely, communicate effectively with both staff members and regular members, and ensure that things were being dealt with appropriately.
+
+Fresh showed strong potential as a staff member and had the ability to take initiative when needed. They understood the importance of teamwork, fairness and maintaining a welcoming environment for the community. They were approachable, helpful and willing to put in the effort required to keep the server running smoothly.
+
+In my opinion, Fresh would make a fantastic addition to any staff team. Their previous experience as an Admin/Staff Manager gives them a good understanding of how staff teams operate, and I believe they have the qualities needed to take on responsibility and make a positive impact. I would definitely recommend considering them for a staff position, as I believe they have a lot to offer.</blockquote>
+    </div>
+
+    <div class="vouch">
+      <div class="vouch-head">annya, Lead developer</div>
+      <blockquote>Fresh was an amazing manager and one of the best members of our staff team. He was an extremely dedicated and responsible person in his role, and went out of his way to ensure everything ran smoothly. He dealt with issues in a professional manner, communicated effectively with others and was very supportive of the rest of the team.
+
+He had a great attitude to life, was extremely reliable and obviously cared about the server and it's community. He was an easy and fun person to deal with, and I have no doubt he deserves to be in his current role.</blockquote>
+    </div>
+
+    <div class="vouch">
+      <div class="vouch-head">Içêsîxē, Developer</div>
+      <blockquote>At the time of writing this, currently in progress of making a plugin together with me pitching ideas and fresh doing the coding and texture work. Would say, he is brilliant at what he does. At such a complex HUGE plugin on the likes of bliss, lifesteal etc, with no experience prior to this in making combat based lengthy plugins he's managed to do a BRILLIANT job and its coming together really nicely! Hes patient and dedicated and puts out new patches within the hour. He works INCREDIBLY FAST and at such a high quality standard. Thank you to fresh hes an awesome guy with a huge skill set!</blockquote>
     </div>
   </section>
+  </div>
 
-  <section id="contact" class="wrap">
-    <span class="eyebrow">Contact</span>
-    <h2 class="h hrv">Want something built?</h2>
-    <div class="ct">
-      <div class="glass big">
-        <p class="lede" style="margin-top:0">DM me on Discord and tell me what you're after. Include your server version, roughly how many players it needs to hold, and what you want it to do.</p>
-        <button class="handle copy" type="button" data-copy="fresh46_" aria-label="Copy Discord username fresh46_"><span class="hn">fresh46_</span><span class="hc">Copy</span></button>
-        <div class="hint2" id="hint2">Discord. The fastest way to reach me about plugin work.</div>
-      </div>
-      <div>
-        <ul class="list"><li><b>Your server software and version.</b></li><li><b>Roughly how many players</b> it needs to hold.</li><li><b>What it should feel like</b> to the person using it. Not a spec.</li></ul>
-        <div class="links">
-          <a href="https://github.com/Freshy46">GitHub <span>Freshy46 →</span></a>
-          <a href="https://www.tiktok.com/@fresh4664">TikTok <span>@fresh4664 →</span></a>
-          <a href="https://steamcommunity.com/profiles/76561198789042912">Steam <span>profile →</span></a>
-          <a href="https://open.spotify.com/user/31f23ugsctwdxtrzavauar3mbm3q">Spotify <span>profile →</span></a>
-        </div>
-      </div>
-    </div>
+  <div data-view="contact" hidden>
+  <div class="view-title"><h1>Contact</h1></div>
+  <section class="panel" id="contact">
+    <p>Find me on Discord to talk about plugins, staff roles or anything Minecraft.</p>
+    <a class="btn" href="https://discord.gg/nostalgiasmp" target="_blank" rel="noopener">Join NostalgiaSMP</a>
+    <a class="btn alt" href="https://discord.gg/orbitalffa" target="_blank" rel="noopener">Join Orbital FFA</a>
   </section>
+  </div>
 </main>
 
-<footer><div class="wrap"><span>fresh. Java 21 · Paper 1.21 · Skript · front-end</span><span>Hand-written. No framework.</span></div></footer>
-
-<div class="thanks" id="thanks" hidden>
-  <div class="thanks-card glass" role="status" aria-live="polite">
-    <button class="thanks-x" id="thanksX" type="button" aria-label="Close">Close</button>
-    <small>Download started</small>
-    <h3>Thank you!</h3>
-    <p id="thanksMsg"></p>
-    <p class="thanks-sub">If you like how it works, tell me what you'd like built for your server.</p>
-    <div class="thanks-btns"><a class="btn" href="#contact" id="thanksGo">Tell me what you want</a><button class="pill" id="thanksOk" type="button">Back to the site</button></div>
-  </div>
-</div>
-
-<dialog id="sheet" aria-label="Project details"><div class="sheet-in" id="sheetin"><div class="sheet-top"><div><small id="sk2"></small><b id="sn"></b></div><button class="pill" id="sclose" type="button">Close</button></div><div class="pb" id="sbody"></div></div></dialog>
-
-<template id="tpl-jarvis"><p class="lede">A personal AI assistant that runs on my own Windows PC, with a voice and a live HUD in the browser. You talk to him, he talks back, and he uses real tools to get things done.</p><p class="stk">Python · Flask · Socket.IO · 222 tools · long-term memory</p><h4>What he does</h4><p>He opens apps, controls the PC, reads and explains the screen, remembers things between sessions, guards the machine against malware and helps run a Discord server. The model picks the tool it needs, so you never have to know which feature a request belongs to before you ask.</p><p><a href="jarvis.html">Open the full JARVIS page</a> for everything he can do, how he works, and why he was built that way.</p></template>
-<template id="tpl-crysgear"><p class="lede">Cores and Aspects for Crysgear SMP. A combat system built around one item you carry, twelve aspects you can put inside it, and what you choose to do with that power: keep it in your hand, burn it into your gear, stack it in a Multicore or stake it.</p><p class="stk">Java 21 · Paper 1.21 · v1.10.9 · 153 classes · custom resource pack · no database</p> <h4>The idea</h4> <p>A player carries a <strong>Core</strong>. The core holds one <strong>Aspect</strong> at a tier, and each aspect gives you passives that are always on plus abilities you fire by clicking with the core in hand. Higher tiers don't just scale numbers. They unlock new abilities and move old ones onto different click slots, so a high tier player has a genuinely different kit.</p> <p>You can also <strong>infuse</strong> an aspect into a sword or armour. The core goes quiet and the gear takes over with its own passives. It's a real trade, not an upgrade.</p> <h4>The twelve aspects</h4> <div class="tbl"><table> <tbody><tr><th>Aspect</th><th>Some of what's inside</th></tr> <tr><td>Strength</td><td>Brawl, Fury, Hunger, Fear, Revenge</td></tr> <tr><td>Mirror</td><td>Afterimages, copied effects, Replicate clones</td></tr> <tr><td>Fire</td><td>Burn, a charging Fireball, lava as cover</td></tr> <tr><td>Fate</td><td>Gambit, All In, Lucky Charm, enchant boosts</td></tr> <tr><td>Frost</td><td>Ice Spikes, Icicles, Snow Boots, freezing</td></tr> <tr><td>Speed</td><td>Momentum, Overdrive, Shell Beam</td></tr> <tr><td>Depths</td><td>Echo Location, Sculk Field, Assistance</td></tr> <tr><td>Pride</td><td>Determination, Overthrow</td></tr> <tr><td>Gale</td><td>Wind Blade, Wind Shield, Lunge, Exhale, Suffocation</td></tr> <tr><td>Ruin</td><td>Impale, Needle, Rods, Sow and Mend, armour breaking</td></tr> <tr><td>Void</td><td>Voidsedge, Engulf, Phantom Sphere, False Imprint, the Void Dimension</td></tr> <tr><td>Dread</td><td>Phantom Blade, Soul Chain, Projection, Souls and Summons</td></tr> </tbody></table></div> <h4>What's new since the first version</h4> <p><strong>Awakened.</strong> Every aspect has an awakened form with its own moveset. Fire and Pride share one, and Life only exists awakened.</p> <p><strong>The Multicore.</strong> One core that holds several aspects at once. Every aspect inside lends its passives, and shift right click (or <code>/multicore change</code>) picks which moveset is live. Awaken it for the awakened sets.</p> <p><strong>Quality.</strong> Cores carry a quality you can stake at an altar ritual. Every bet goes in a ledger, and losing can get you a death ban. Staff can lift bans or switch the system off.</p> <p><strong>Rifts.</strong> Placeable rifts that open on a block, facing you.</p> <p><strong>Trust.</strong> <code>/trust</code> a player and your abilities never hit them.</p> <div class="tbl"><table> <tbody><tr><th>Command</th><th>What it does</th></tr> <tr><td>/cores open|withdraw|infuse|info</td><td>Socket, take out, infuse or read your aspect</td></tr> <tr><td>/multicore change|shiftkey|insert|withdraw</td><td>Run the Multicore</td></tr> <tr><td>/quality [log|give|set]</td><td>Quality and the ledger</td></tr> <tr><td>/trust, /untrust</td><td>Your trust list</td></tr> <tr><td>/rift giveplace|remove|list</td><td>Place and remove rifts</td></tr> <tr><td>/cores items, unban, bansystem</td><td>Staff tools</td></tr> </tbody></table></div> <h4>How it works</h4> <details> <summary>A new aspect plugs straight in</summary> <div class="body"> <p>Aspects are registered into a registry at startup, and every other system (the HUD, cooldowns, the core GUI, item lore, <code>/cores info</code>, the tick loops) goes through it rather than switching on a type. That's how it went from four aspects to twelve without rewriting the rest.</p> <p>aspect/AspectRegistry.java · aspect/AspectHandler.java · aspect/AspectCatalog.java</p> </div> </details> <details> <summary>There is no database. The item is the save file</summary> <div class="body"> <p>A core's aspect, tier, stored aspects and infusion all live in the item's own <code>PersistentDataContainer</code>. State survives restarts and server moves for free, and hand a core to someone and the power goes with it. Cores get looted, traded and fought over as objects. The cost is that a duplicated item duplicates its state, so every GUI works on clones and writes back deliberately.</p> <p>item/Keys.java · item/CoreItems.java · item/MultiCore.java · util/Clones.java</p> </div> </details> <details> <summary>Two tick loops, and why the slow one isn't enough</summary> <div class="body"> <p>Passives, infusion sweeps and the HUD run every half second, which keeps the cost low on a full server. Anything that tracks movement, like a charging fireball or a clone that has to be in the right place when it's struck, gets its own one-tick loop. Both fall back to the stowed core, so switching to your sword doesn't cancel an ability already in the air.</p> <p>Crysgear.java</p> </div> </details> <details> <summary>Which aspect is actually active</summary> <div class="body"> <p>A player might have a core in either hand, infused gear, or a Multicore. Everything asks one method which aspect is live and gets a single answer. Infused gear wins, and the infusion flag lives on the core so there's only ever one source of truth.</p> <p>core/CoreService.java · listener/InfusionListener.java · infuse/Infusions.java</p> </div> </details> <details> <summary>The resource pack</summary> <div class="body"> <p>Crysgear ships its own pack with a model per aspect per tier, awakened models, and a bitmap font that draws ability icons inline in chat and on the action-bar HUD.</p> </div> </details></template>
-<template id="tpl-kyroncrates"><p class="lede">Physical crates and keys for Kyron FFA. Bind a crate to any block in the world, build its loot table in a menu, and let players spin it. Built so an admin never has to open a config file and a player never loses a key they paid for.</p><p class="stk">Java 21 · Paper 1.21 · 17 classes · NBT-tagged keys · in-game editor</p> <h4>What it does</h4> <p>A crate is a real block — a chest, a beacon, whatever you're looking at when you run the command. A hologram floats above it. Right-click it holding the right key and the key is consumed, the roulette spins, and the prize goes into your inventory, or onto the floor at your feet if it's full. Right-click without a key, or left-click at all, and you get the reward preview with the real odds instead of a guess.</p> <p>Keys are tagged with the crate id in NBT, so a renamed lookalike opens nothing. They can't be placed as blocks. They drop on death like any other item — which is the entire point on an FFA server, where a key in someone's inventory is a reason to fight them.</p> <p>Placed crate blocks can't be broken, blown up, or moved by a piston.</p> /crates create legendary &amp;6&amp;lLegendary Crate /crates edit legendary /crates set legendary <h4>Commands</h4> <div class="tbl"><table> <tbody><tr><th>Command</th><th>Perm</th><th>What it does</th></tr> <tr><td>/crates list</td><td>everyone</td><td>Every crate, its reward count, and how many are placed</td></tr> <tr><td>/crates preview &lt;crate&gt;</td><td>everyone</td><td>Reward list with odds</td></tr> <tr><td>/crates edit [crate]</td><td>admin</td><td>The editor. No argument opens a picker of all crates</td></tr> <tr><td>/crates create &lt;id&gt; &lt;display&gt;</td><td>admin</td><td>New crate. Display name takes <code>&amp;</code> colour codes</td></tr> <tr><td>/crates delete &lt;crate&gt;</td><td>admin</td><td>Removes it and its blocks</td></tr> <tr><td>/crates set &lt;crate&gt;</td><td>admin</td><td>Binds the block you're looking at</td></tr> <tr><td>/crates unset</td><td>admin</td><td>Unbinds the block you're looking at</td></tr> <tr><td>/crates key &lt;crate&gt; [player] [amount]</td><td>admin</td><td>Hands out keys</td></tr> <tr><td>/crates hologram &lt;crate&gt; add|clear|list</td><td>admin</td><td>Floating text over that crate's blocks</td></tr> <tr><td>/crates reload</td><td>admin</td><td>Re-reads <code>crates.yml</code> from disk</td></tr> </tbody></table></div> <p>command/CrateCommand.java · aliases /crate, /kcrates · permissions kyroncrates.use (default true) and kyroncrates.admin (op)</p> <h4>How it works</h4> <details> <summary>The editor is the config file</summary> <div class="body"> <p><code>crates.yml</code> exists, but nobody is meant to open it. It's an output. Everything about a crate is built in a menu instead.</p> <p>The top four rows are the loot table. Pick an item up in your inventory and click an empty slot to add it as a reward, or shift-click it straight across. Click a reward with an empty cursor to remove it. A comparator toggles into odds mode, where clicking a reward raises or lowers its weight — left for +1, shift-left +10, right −1, shift-right −10 — and the live chance percentage updates on every item in the table as you go. Weights are relative, so a reward at 10 is ten times as likely as one at 1, and you never have to make them add up to anything.</p> <p>Next to the name tag is the key slot. Drop any item in there and it becomes this crate's key, keeping its name, lore and enchants. Leave it alone and it uses the default. There's a toggle for whether a win from this crate broadcasts to the server.</p> <p>Closing the menu saves. So does a plugin disable while the editor is open, which is a two-line guard that stops a server restart eating twenty minutes of loot-table work.</p> <p><strong>Every slot in that menu holds a copy.</strong> Nothing ever leaves or enters your real inventory while you're editing. That isn't a detail — it's the whole reason the editor can exist. An admin menu that moves live item stacks around is a dupe waiting to be found, and on an FFA server it will be found.</p> <p>gui/EditGui.java · gui/WeightsGui.java · crate/Reward.java</p> </div> </details> <details> <summary>The spin is theatre — the winner is already decided</summary> <div class="body"> <p>The prize is rolled from the weighted table <em>before</em> the menu even opens. The animation is handed that result and its only job is to arrive at it convincingly.</p> <p>It's a 27-slot inventory with a nine-slot strip across the middle row. Every step shifts the strip one slot left and feeds a new random reward in at the right-hand end. The real prize is inserted at exactly the step that leaves it coasting into the centre slot on the final shift. The gap between steps stretches as it goes — one tick, then two, then four, seven, eleven — so it slows into place rather than stopping dead.</p> <pre><code>step 0-19 20-29 30-35 36-39 40+ delay 1t 2t 4t 7t 11t</code></pre> <p>Because the outcome is fixed up front, the animation is disposable. It can be cut short at any frame — by a close, a disconnect, or the server going down — without changing what the player wins or leaving the outcome undecided.</p> <p>gui/SpinGui.java · crate/CrateManager.java roll()</p> </div> </details> <details> <summary>A consumed key is never left unpaid</summary> <div class="body"> <p>The key is taken from the player's hand only once the spin has actually started, so a failed open — wrong key, unknown crate, no rewards configured — costs nothing.</p> <p>From that moment the plugin owes them a prize, and there are three ways the spin can end: it finishes normally, the menu closes, or the plugin disables underneath it. All three route into the same <code>award()</code> method, which guards on a flag so it can be called from anywhere, more than once, in any order. Whichever path gets there first pays out; the rest do nothing.</p> <p>If the inventory is full the prize drops at the player's feet rather than vanishing. The win message uses the reward's real display name where it has one and falls back to the item's translation key where it doesn't, so it reads correctly in whatever language the client is set to. Broadcasts are per-crate, so a common crate doesn't spam chat.</p> <p>gui/SpinGui.java award() · listener/GuiListener.java onClose · KyronCrates.java onDisable</p> </div> </details> <details> <summary>Holograms that can't be orphaned</summary> <div class="body"> <p>Floating crate text is the classic way to leave permanent litter in a world. Entities get saved into the chunk, the plugin gets removed or crashes before it can clean up, and the text stays there forever with nothing left that knows how to delete it.</p> <p>These are non-persistent display entities. They're never written to the region file at all — they're spawned when the chunk loads and destroyed on disable. A hard crash leaves nothing behind, because there was never anything on disk to leave. Remove the plugin entirely and the world is clean the moment it next loads.</p> <p>crate/HologramManager.java</p> </div> </details> <h4>Install</h4> <p>Drop the jar in <code>plugins/</code> and restart. Config is written by the editor, so there's nothing to set up first. Rebuild after code changes with <code>bash build.sh</code>.</p></template>
-<template id="tpl-aegisstaff"><p class="lede">The whole staff side of a server in one plugin. Punishments with an escalation ladder, staff mode, vanish, freeze, reports, notes, an audit log of what staff themselves have been doing, Discord feeds and a local web dashboard.</p><p class="stk">Java 21 · Paper 1.21 · 124 classes · SQLite or MySQL · zero dependencies · v3.0.0</p> <p>It's the largest thing on this site. Forty-odd commands, five staff ranks, its own database layer, and a set of rules designed around the assumption that the people using it can also abuse it.</p> <h4>The five ranks</h4> <p>Ranks stack downward — each one includes everything below it, and a person gets exactly one. They're composed in LuckPerms rather than hardcoded, because every single feature is its own permission node and every node defaults to <code>false</code>. Nothing is implicit, and a server that wants a different shape of team can build one.</p> <div class="tbl"><table> <tbody><tr><th>Rank</th><th>Gains</th></tr> <tr><td>Helper</td><td>Chat moderation and reports. Warn, kick, mute, tempmute, the punish GUI, player history, notes, staff chat, staff mode. No inspection tools and no bans</td></tr> <tr><td>Mod</td><td>Tempban, unmute, unwarn, the ban list, spectate, <code>/tphere</code>, direct player alerts, resolving reports</td></tr> <tr><td>Admin</td><td>Freeze, <code>/tp</code>, the staff audit GUI, deleting notes and reports. First rank that can review other staff — and the first that's punish-exempt and freeze-exempt from them</td></tr> <tr><td>Manager</td><td>Permanent bans, unbans, IP bans, IP addresses visible in <code>/seen</code>, and forcing another staff member off duty</td></tr> <tr><td>Head Manager</td><td>Vanish including on others, silent join and quit, config reload, diagnostic dump</td></tr> </tbody></table></div> <p>A deliberate gap: mods can pull a player to them with <code>/tphere</code> but cannot <code>/tp</code> to a player. Teleporting <em>to</em> someone lets you drop into a fight or a base unannounced; pulling them to you doesn't. That distinction is the difference between a moderation tool and a way to cheat at survival.</p> <p>Three commands sit on no rank at all — <code>/invsee</code>, <code>/endersee</code> and <code>/spawnstash</code>. They're op-only and have to be granted by hand, one player at a time, because reading someone's inventory is a different category of power from muting them.</p> <h4>Commands</h4> <div class="tbl"><table> <tbody><tr><th>Group</th><th>Commands</th></tr> <tr><td>Punishments</td><td>/warn /kick /mute /tempmute /ban /tempban /banip /unban /unmute /unbanip /unwarn /offend /punish</td></tr> <tr><td>Records</td><td>/history /warnings /banlist /seen /staffhistory /note /notes</td></tr> <tr><td>Staff tools</td><td>/staffmode /staffhelp /vanish /freeze /invsee /endersee /spectate /tp /tphere /back /playeralert /staffchat /spawnstash</td></tr> <tr><td>Reports</td><td>/report /reports</td></tr> </tbody></table></div> <p>Every punishment takes an optional <code>-s</code> flag to issue it silently, so a ban during an event doesn't have to become an announcement. Any command that clashes with another plugin can be switched off in config, and <code>/staff &lt;command&gt;</code> always works regardless of what else is installed.</p> <h4>How it works</h4> <details> <summary>Punishment guidelines as config, and a ladder that escalates on its own</summary> <div class="body"> <p>The feature I'd point at first. Staff don't decide durations — they name what happened, and the plugin works out the punishment.</p> <p><code>/offend &lt;player&gt; &lt;offence&gt;</code> looks the offence up in a guidelines file that holds its type (ban, mute, kick or warn), what a first offence costs, whether it's severe enough to always be permanent, shorthand aliases staff can type instead of the full id, and a category for browsing. The plugin then applies it, and escalates repeat offenders by itself.</p> <p>The ladder is keyed by which number punishment it is, and only the numbers that change need listing — set 2 and 5, and punishments 2 through 4 all take the first value while 5 onward take the second. <strong>Bans and mutes count separately</strong>, so someone who talks too much never creeps toward a ban. Every ban counts toward the ladder, including expired ones, lifted ones, and ones typed by hand.</p> <p>What this buys is consistency. The oldest problem in server moderation is two staff members handing out wildly different punishments for the same thing, and every argument that follows. Encoding the guidelines means the answer doesn't depend on who was online. <code>/offend</code> is still gated by the permission for whatever punishment it would issue, so a helper naming a bannable offence doesn't get to issue a ban through the back door.</p> </div> </details> <details> <summary>Staff mode: on duty is a different mode of play, not a hat</summary> <div class="body"> <p>Going on duty puts you in spectator and stores your inventory. Coming off duty returns you to spawn and gives it back. While you're on duty you cannot change gamemode.</p> <p><strong>No staff command works off duty.</strong> Not one — and being op doesn't bypass it. The only exception is <code>/report</code>, which any player can use. That single rule is what stops the staff toolkit leaking into normal play, and it means "was this person on duty" is always a meaningful question with a recorded answer.</p> <p>Creative mode is blocked for anyone not on an explicit bypass list, which closes the other obvious route to the same problem.</p> </div> </details> <details> <summary>Combat locks staff out of their own tools</summary> <div class="body"> <p>For fifteen seconds after another player hits you, every staff command is refused. Including <code>/staffmode</code> — <em>especially</em> <code>/staffmode</code>, because going on duty was the escape route. Only <code>/report</code> still works.</p> <p>Without this, staff tools are an "I win" button in a fight: you're losing, you vanish or flip to spectator, and you take nothing. The lock means a staff member in a fight is a player in a fight until it's over.</p> <p>The same combat tracking punishes ordinary combat logging. Disconnect within the window of trading blows and you're punished automatically — routed through the offence system, so it uses the same published guidelines and the same escalation ladder as everything else rather than being a special case bolted on the side.</p> </div> </details> <details> <summary>Watching the staff, not just the players</summary> <div class="body"> <p>Most staff plugins record what was done to players. This one also records what staff did, and puts it in front of the rest of the team.</p> <p>Every staff action goes into an audit log, browsable in a GUI by admins and above. On top of that sits a bias check: if a staff member punishes someone they were fighting inside the last minute, the rest of the team is warned about it automatically. Nothing is blocked — the punishment still lands, because sometimes the person you're fighting genuinely is cheating — but it can't happen quietly.</p> <p>There's also a weekly digest posted to Discord summarising what each staff member did. Both features exist because the failure mode on a real server is almost never a staff member who can't find the ban command; it's one who uses it on someone they lost a fight to.</p> <p>The permission structure backs this up. Admins and above are punish-exempt and freeze-exempt, so the tools can't be turned sideways on the people meant to be reviewing them.</p> </div> </details> <details> <summary>Storage: SQLite by default, MySQL when you actually need it</summary> <div class="body"> <p>Default is SQLite, and it needs no setup whatsoever — Paper already ships the driver, and the database is one file in the plugin folder. Drop the jar in, restart, done. MySQL is there for the one case that genuinely requires it: several servers sharing one punishment list.</p> <p>Access goes through a set of DAOs — punishments, reports, notes, profiles, player state, audit — over a versioned schema, so a table change is a migration rather than a wipe.</p> <p>Two things sit on top of that. Unknown names can be looked up against Mojang, so someone can be banned pre-emptively before they've ever joined. And on first start it can import punishments and player records from an older FreshStaff v2 install — reading that folder only, never moving or changing anything in it, so the old install stays a working rollback if the migration goes wrong.</p> <p>The whole plugin ships with no shaded libraries at all. Paper provides Adventure, the annotations and the SQLite driver, so the jar in the plugins folder is the entire plugin.</p> </div> </details> <details> <summary>Four Discord feeds, none of which can lag the server</summary> <div class="body"> <p>Punishments, reports, staff actions and staff chat each post to their own webhook, so they can go to four different channels with four different sets of people able to read them. Staff chat in a channel the team can reach from their phones; punishments somewhere players can see them; the audit feed somewhere only management looks.</p> <p>Leave a URL blank and that feed is simply off — there's no separate enable toggle per feed to get out of sync with itself.</p> <p>Everything posts asynchronously. A webhook that's been deleted, or a Discord outage, cannot slow the server down or stop a punishment going through. The ban lands whether or not anyone gets told about it, which is the correct priority.</p> </div> </details> <details> <summary>A dashboard that can't be reached from the internet</summary> <div class="body"> <p>There's a read-only web panel for the owner, and it binds to <code>127.0.0.1</code> — not <code>0.0.0.0</code>. It's reachable from the machine the server runs on and from nowhere else: not the LAN, and not the internet even if someone forwards the port.</p> <p>That's a deliberate ceiling on the blast radius. A staff panel holding punishment records, IP addresses and player notes is a genuinely attractive target, and the safest version of that is one that was never listening on a public interface in the first place. An optional token can be required in the URL for anyone who wants to tunnel to it.</p> </div> </details> <details> <summary>The bait chest</summary> <div class="body"> <p><code>/spawnstash</code> builds a decoy stash from a schematic — a convincing little base with chests in it, placed to catch people who are stealing from others. The plugin reads and pastes the structure itself, including the block entities, rather than depending on a world-edit plugin being installed.</p> <p>It's op-only and granted by hand, like the other inspection tools.</p> </div> </details> <details> <summary>How it was tested</summary> <div class="body"> <p>Staff tooling is miserable to test by hand. Half the features need a second player, several need that player to do something specific at a specific moment, and the interesting cases are the ones where someone disconnects at exactly the wrong time.</p> <p>So the tests are scripted. A headless Minecraft client connects to a local server and plays out each scenario — get hit and then try to open staff mode, log out mid-fight, tunnel downward, walk into a frozen state, click through a GUI — while watching what the server sends back. Around twenty of them, one per scenario, each runnable on its own.</p> <p>It means the awkward paths get exercised on every build instead of the first time a player finds them.</p> </div> </details> <h4>Messages and configuration</h4> <p>Every piece of player-facing text lives in its own messages file, separate from configuration, so retheming the plugin for a server never means touching a setting. Durations use one format everywhere — <code>30m</code>, <code>14h</code>, <code>2d</code>, <code>1w</code>, <code>perm</code> — in commands, in the guidelines file and in the GUI presets alike.</p></template>
-<template id="tpl-freshsus"><p class="lede">Catches base-hunters two ways at once. It scores players on how they mine to spot the ones hunting rather than digging, and it stops ESP clients seeing underground bases at all — server-side, so no cheat client can work around it.</p><p class="stk">Java 21 · Paper 1.21 · behavioural scoring · server-side anti-ESP · anticheat bridge</p> <h4>The problem</h4> <p>On a survival server the thing that ruins bases isn't combat, it's people finding them. Two ways that happens: someone runs a cheat client that draws chests through walls, or someone just tunnels methodically downward across the map until they hit something.</p> <p>An anticheat catches the first if the client is one it knows about. Nothing catches the second, because digging down isn't cheating — it's just mining, done with intent. This plugin goes after both.</p> /espsus <p>aliases /sus and /suspects · opens the suspect list, spectate or dismiss from it</p> <h4>How it works</h4> <details> <summary>Scoring the shape of someone's mining</summary> <div class="body"> <p>The signal is a <strong>descent</strong>: a block broken directly beneath the player. Doing that once is completely normal. Doing it over and over in a row is the pattern people use when they're sweeping for someone else's base rather than actually collecting anything.</p> <p>So each descent adds a point — but once a run of consecutive descents passes a streak length, every further one is worth several times more. That multiplier is the whole heuristic. It's what separates "dug down to a cave" from "systematically tunnelling", without needing to know anything about the player's intent. Breaking anything that <em>isn't</em> below you resets the streak.</p> <p>Points bleed away every minute, so ordinary mining fades to nothing and only sustained behaviour accumulates. Cross the score threshold and you land on the list.</p> <p>There's a second, independent rule for volume: a large number of descents within a rolling window puts someone on the list on its own, whatever the decaying score happens to be doing. Digging at that rate for that long isn't ordinary mining regardless of how it's scored.</p> <p>Falling and soft blocks — gravel, sand, dirt, grass, water, lava — are ignored entirely, since they aren't tunnelling and would otherwise generate constant noise.</p> </div> </details> <details> <summary>Anti-ESP that a cheat client can't defeat</summary> <div class="body"> <p>The important part: <strong>the client is never sent the data.</strong> This isn't obfuscation or a client-side check that a modified client can ignore — the information simply doesn't leave the server, so there is nothing for a cheat to read.</p> <p>To anyone above ground, containers and spawners below a depth threshold are sent as plain stone, and deepslate below Y=0 so the fake block never looks out of place for the depth it's at. Item frames, armour stands, minecarts, dropped items and mobs below the threshold aren't sent at all. Everything is restored the instant a player descends past the threshold themselves — so the base owner sees their own base normally, and only someone hovering above it is looking at a lie.</p> <p>The concealed list is the set of things base ESP actually hunts for: chests, barrels, shulkers, hoppers, furnaces, brewing stands, beacons, spawners, trial spawners, vaults. These are found through the chunk's block-entity list, which is also its limitation — plain blocks like ores don't have block entities, so hiding those is Paper's own anti-xray's job, not this plugin's. The config says so directly rather than letting someone add ores to the list and assume it worked.</p> <p>A margin above the threshold stops the effect flickering for someone hovering right on the boundary, and the conceal radius is meant to sit near the server's view distance — going wider costs work for no benefit, since the client isn't sent those chunks anyway.</p> <p>Players are never hidden, because hiding them would break PvP and look like a bug. The ender dragon and the wither are never hidden either.</p> </div> </details> <details> <summary>Suspects never learn they're suspects</summary> <div class="body"> <p>Alerts are hidden from the person they're about, even if that person holds the alert permission themselves. Staff get pinged when someone is added, and pinged again each time an already-listed player climbs another chunk of score.</p> <p>This matters more than it sounds. A watchlist that tells you you're on it converts a detection tool into a training tool — the person adjusts their pattern, stays under the threshold, and you've taught them exactly where the line is. The config note for the setting says to turn it off only while testing alone, since otherwise you flag yourself and see nothing.</p> <p>There's an exempt permission for players who should never be listed at all.</p> </div> </details> <details> <summary>One list, two kinds of evidence</summary> <div class="body"> <p>If AxyronAC is installed, the plugin pulls violation levels out of it so anticheat verdicts sit in the same list as the mining heuristics. A high enough total across all checks puts someone on the list on anticheat evidence alone, and individual checks that are noisy on a given server can be ignored without silencing the rest.</p> <p>It's a soft dependency. With no anticheat present the plugin carries on as a pure mining watchlist rather than failing to load — the integration is a bonus, not a requirement.</p> <p>Having both in one place is the point. Neither signal is conclusive by itself; someone who trips the anticheat occasionally <em>and</em> tunnels like a base-hunter is a much stronger case than either on its own, and that's only visible if they're on the same screen.</p> </div> </details> <details> <summary>Everything is tunable, and the config explains itself</summary> <div class="body"> <p>Points per descent, streak length and bonus, the threshold, the decay rate, the volume rule, the depth cutoff and the ignored blocks are all configurable — because the right numbers depend on the server. A skyblock server and a 5000-block-radius survival map have completely different ideas of what normal mining looks like.</p> <p>Each setting carries a comment explaining what it's for and what changing it does, including the ones where the obvious change is wrong. The depth cutoff defaults to counting everything, with a note explaining why: base-hunters start digging from wherever they're standing, and spawn can easily be high up a mountain, so a "sensible" lower cutoff would miss them.</p> <p>There's a debug mode that logs why each individual block break was or wasn't counted, for tuning the thresholds against a real server's mining habits rather than guessing.</p> </div> </details></template>
-<template id="tpl-civilisation"><p class="lede">The biggest thing I've built. Players found towns, claim land, run a treasury, tax their citizens, sign alliances and go to war over borders. A server-wide political layer sitting on top of survival.</p><p class="stk">Java · Paper · land claims · economy · warfare</p> <h4>What it does</h4> <p>A player founds a settlement and claims the land around it. Inside those borders they decide who can build, who can break and who can come in at all. Outsiders can't touch it.</p> <p>From there it stops being about blocks. A civilisation has a treasury, and it fills it by taxing the people who live there. It has neighbours it can trade with, ally with, or refuse to speak to. And when diplomacy fails it can declare war, and territory changes hands — the borders on the map are the scoreboard.</p> <div class="tbl"><table> <tbody><tr><th>System</th><th>What it covers</th></tr> <tr><td>Towns &amp; claims</td><td>Founding a settlement, claiming and unclaiming land, and controlling who can build, break or enter inside your borders</td></tr> <tr><td>Economy</td><td>A treasury per civilisation, taxes on citizens, resource stockpiles, and trade between nations</td></tr> <tr><td>Diplomacy</td><td>Alliances, and the standing relationships that decide who can walk into your land without a fight</td></tr> <tr><td>War</td><td>Declaring on another civilisation, fighting over territory, and taking land off the loser</td></tr> </tbody></table></div> <h4>Commands</h4> <p>One root command with subcommands, so everything a civilisation does lives under <code>/civ</code> and there's one thing to remember rather than a dozen top-level commands competing with every other plugin on the server.</p> <div class="tbl"><table> <tbody><tr><th>Command</th><th>Who</th><th>What it does</th></tr> <tr><td>/civ create &lt;name&gt;</td><td>everyone</td><td>Found a civilisation where you're standing</td></tr> <tr><td>/civ claim</td><td>member</td><td>Claim the chunk you're standing in</td></tr> <tr><td>/civ unclaim</td><td>leader</td><td>Give a chunk back</td></tr> <tr><td>/civ map</td><td>everyone</td><td>Who owns the land around you</td></tr> <tr><td>/civ info [civ]</td><td>everyone</td><td>Members, territory, treasury and standing</td></tr> <tr><td>/civ list</td><td>everyone</td><td>Every civilisation on the server</td></tr> <tr><td>/civ invite &lt;player&gt;</td><td>leader</td><td>Invite someone to join</td></tr> <tr><td>/civ join &lt;civ&gt;</td><td>everyone</td><td>Accept an invite</td></tr> <tr><td>/civ leave</td><td>member</td><td>Leave your civilisation</td></tr> <tr><td>/civ kick &lt;player&gt;</td><td>leader</td><td>Remove a member</td></tr> <tr><td>/civ deposit &lt;amount&gt;</td><td>member</td><td>Pay into the treasury</td></tr> <tr><td>/civ withdraw &lt;amount&gt;</td><td>leader</td><td>Take from the treasury</td></tr> <tr><td>/civ tax &lt;rate&gt;</td><td>leader</td><td>Set what members are charged</td></tr> <tr><td>/civ ally &lt;civ&gt;</td><td>leader</td><td>Offer or accept an alliance</td></tr> <tr><td>/civ unally &lt;civ&gt;</td><td>leader</td><td>Break an alliance</td></tr> <tr><td>/civ war declare &lt;civ&gt;</td><td>leader</td><td>Declare war. Their claims stop protecting them from you</td></tr> <tr><td>/civ war end</td><td>leader</td><td>Sue for peace</td></tr> </tbody></table></div> <p>The permission column is a rank inside the civilisation rather than a server permission — leaders can spend the treasury and move borders, members can claim and contribute. The split matters because the treasury is the thing worth arguing over.</p> <h4>How it works</h4> <details> <summary>Claims are a permission system pretending to be a map</summary> <div class="body"> <p>Underneath the borders, every claim is answering one question thousands of times a second: is this player allowed to do this here? Every block placed, every block broken, every chest opened, every piston, every explosion, every fire tick inside claimed land has to be checked against who owns it and what that person's relationship to the owner is.</p> <p>Which means the answer has to be cheap. Claim lookups sit in the hottest path in the whole plugin — they run on events that fire constantly, on every player, forever. Everything else in the system can afford to be clever; this part has to be fast, and it has to be right, because the moment claim protection is wrong someone loses a base.</p> </div> </details> <details> <summary>War is the interesting problem, because it has to break the rules</summary> <div class="body"> <p>Claims exist to say <em>no</em>. War exists to say <em>sometimes yes</em>. The entire protection system is built to stop outsiders touching your land, and then war has to carve a hole in exactly that, for exactly the right people, for exactly as long as the war lasts.</p> <p>That's the tension the whole feature lives in. Open it too far and a declaration of war becomes a griefing tool — declare, level someone's town, walk away. Keep it too closed and war is two people hitting each other in a field while the borders never move and nothing is at stake.</p> <p>The answer has to make territory the thing you win and lose, so the fighting has a point beyond the fight, while leaving the loser with a civilisation still standing at the end of it. A player who logs off after a war having lost land will be back. A player who logs off having lost everything they built will not.</p> </div> </details> <details> <summary>Taxes are the part players feel most</summary> <div class="body"> <p>An economy where money only ever comes in isn't an economy — it inflates until the numbers stop meaning anything. Taxes are the drain that keeps the treasury worth filling and gives leadership an actual decision to make.</p> <p>It's also the most politically loaded thing in the plugin. A tax rate is a leader making a decision that costs their citizens something, and citizens can leave. That single number does more to generate server drama than every other feature combined, which is precisely why it's in there.</p> </div> </details></template>
-<template id="tpl-blockmorph"><p class="lede">Become a block. Any block, anywhere — or in a round of prop hunt, where one team hides in the scenery and the other team has to work out which crafting table is breathing.</p><p class="stk">Java · Paper · minigame + free-roam · solid disguises</p> <h4>What it does</h4> <p>Turn into a block and you stop being a player-shaped thing standing in a room. You become part of the room. Pick the right block and stand somewhere it belongs and people walk past you — which is the entire game.</p> <p>Two ways to use it. <strong>Free roam:</strong> morph anywhere on the server, whenever you like, and use it however you want — ambushes, hiding, or just being a very confusing chest. <strong>Prop hunt:</strong> a proper round with hiders, seekers and a clock.</p> <h4>Commands</h4> <div class="tbl"><table> <tbody><tr><th>Command</th><th>Who</th><th>What it does</th></tr> <tr><td>/blockmorph &lt;block&gt;</td><td>everyone</td><td>Become that block. You lock in place and turn solid</td></tr> <tr><td>/unblockmorph</td><td>everyone</td><td>Drop the disguise and get your movement back</td></tr> <tr><td>/blockmorphs</td><td>everyone</td><td>List every block you can turn into</td></tr> </tbody></table></div> <p>Same three-command shape as Morph, for the same reason: the whole appeal is picking a spot and committing to it before anyone arrives, and a menu would cost you the seconds that decide whether it works.</p> <h4>The rules that make it work</h4> <p>Two design decisions carry the whole thing, and they're both about taking something away from the player who's hiding.</p> <div class="tbl"><table> <tbody><tr><th>Rule</th><th>Why it's there</th></tr> <tr><td>You're locked in place</td><td>Movement is what gives a hider away, so removing it makes the disguise nearly perfect — and makes committing to a hiding spot a real decision you can't take back</td></tr> <tr><td>You're a solid block</td><td>People bump into you, stand on you and try to break you. The disguise has to survive being touched, not just being looked at</td></tr> </tbody></table></div> <h4>How it works</h4> <details> <summary>Being solid is what makes it a game instead of a costume</summary> <div class="body"> <p>A disguise you can walk through is a cosmetic. The moment a seeker's first instinct — run at the suspicious block and see what happens — actually collides with something, the disguise is load bearing, and it can be tested, probed and caught out.</p> <p>It cuts the other way too. Being solid means a hidden player changes the shape of the map: they can be stood on, they can plug a gap, they can be in the way. A hider who picks a spot that makes the room subtly wrong gets found, and that's a skill worth having.</p> </div> </details> <details> <summary>Locked in place is a cost, not a limitation</summary> <div class="body"> <p>Being unable to move is the price of being almost invisible, and the trade is what makes the hiding interesting. You commit before the seekers arrive, and once you're committed you can only sit there and find out whether you chose well.</p> <p>It also removes the failure mode that ruins prop hunt: a hider who can move freely just runs away forever and the round never ends. Taking movement away means the round always resolves — either they're found or the clock runs out.</p> </div> </details> <details> <summary>Blending in is on the player, not the plugin</summary> <div class="body"> <p>The plugin's job is to make you a convincing block. Whether you're a convincing block <em>in that spot</em> is on you. A stone brick in a stone brick wall is invisible. The same stone brick alone in the middle of a wheat field is a person, and everyone knows it.</p> <p>That's deliberate — it's where the skill lives. If the plugin picked a sensible block for you the game would play itself, and the fun of watching someone stare directly at you from two blocks away would be gone.</p> </div> </details></template>
-<template id="tpl-morph"><p class="lede">Turns a player into a mob. Pick a form and everyone on the server sees a zombie, a creeper, an enderman — walking around, doing whatever you're doing.</p><p class="stk">Java · Paper · Minecraft plugin</p> <h4>What it does</h4> <p>You choose a mob and you become it. Not a skin on a player model — other players see the actual mob, moving where you move, doing what you do. Your own view stays normal so you can still play; it's everyone else's screen that changes.</p> <p>The point is the reaction. A zombie that stops and looks at you does not read as a mob for very long, and the moment someone works out that one of the mobs in the room is a person, the whole space changes. That's a fundamentally different experience from a cosmetic that only changes what you look like standing still.</p> <h4>Commands</h4> <div class="tbl"><table> <tbody><tr><th>Command</th><th>Who</th><th>What it does</th></tr> <tr><td>/morph &lt;mob&gt;</td><td>everyone</td><td>Become that mob. Everyone else sees the mob from that moment on</td></tr> <tr><td>/unmorph</td><td>everyone</td><td>Drop the disguise and go back to looking like yourself</td></tr> <tr><td>/morphs</td><td>everyone</td><td>List every mob you can turn into</td></tr> </tbody></table></div> <p>Three commands, and that's deliberately the whole surface. There's no menu to learn and no setup — you type what you want to be. Anything more would get in the way of a feature whose entire appeal is how fast you can use it.</p> <h4>How it works</h4> <details> <summary>Your screen and everyone else's screen disagree, on purpose</summary> <div class="body"> <p>The morphed player has to stay playable. If you replace someone with a mob on their own client too, they lose their hands, their hotbar and their camera, and the feature stops being usable for anything except standing still and being looked at.</p> <p>So the illusion is built for other people. The morphed player keeps a normal first-person view and normal controls, while everyone else's client is told there's a mob there instead. Two versions of the same player, and the only one that has to be convincing is the one you can't see yourself.</p> </div> </details> <details> <summary>The hard part is everything that isn't standing still</summary> <div class="body"> <p>A static disguise is easy. Keeping it right through movement is where the work is — the form has to follow every position and rotation update, survive sprinting, sneaking, swimming and falling, and handle the moments where a player does something a mob has no animation for.</p> <p>Then there's every other system that assumes a player is shaped like a player: combat reach, hitboxes, nametags, what happens when you take damage, and what other people see when you die. A disguise that breaks the first time someone hits you is worse than no disguise, because it teaches people exactly how to test for it.</p> </div> </details></template>
-<template id="tpl-customperms"><p class="lede">Ranks and permissions without LuckPerms. Four roles out of the box, a coloured star next to every name, per-player permission grants, and a config you can read in one sitting.</p><p class="stk">Java 21 · Paper 1.21 · no dependencies · replaces LuckPerms</p> <h4>Why it exists</h4> <p>LuckPerms is excellent and most servers only ever use a tenth of it. Contexts, tracks, inheritance graphs, MySQL sync, a web editor — powerful, and all of it sitting on a server whose actual requirement is "give staff a blue name and let them run a few commands".</p> <p>This does that part and stops. Four roles, a permission list per role, per-player grants on top, and a name colour. One config file, no database, nothing to install alongside it.</p> <h4>The roles</h4> <div class="tbl"><table> <tbody><tr><th>Role</th><th>Star</th><th>Colour</th><th>Inherits</th></tr> <tr><td>Member</td><td>✦</td><td>#bec7d1</td><td>—</td></tr> <tr><td>Staff</td><td>✦</td><td>#5ee6b0</td><td>Member</td></tr> <tr><td>Dev</td><td>✦</td><td>#e6e6e6</td><td>Staff, Member</td></tr> <tr><td>Owner</td><td>✦</td><td>#5EE6B0</td><td>Dev, Staff, Member</td></tr> </tbody></table></div> <p>Each role carries a label, a star glyph, a hex colour, an order number and its permission list. All five are config values, so the shipped four are a starting point rather than a fixed set — add a fifth by copying a block.</p> <h4>Commands</h4> <div class="tbl"><table> <tbody><tr><th>Command</th><th>What it does</th></tr> <tr><td>/role &lt;player&gt; &lt;role&gt;</td><td>Put a player in a role</td></tr> <tr><td>/roles</td><td>List the roles that exist, with their stars and colours</td></tr> <tr><td>/perm &lt;player&gt; &lt;permission&gt; &lt;add|remove&gt;</td><td>Grant or revoke a single permission on top of their role</td></tr> <tr><td>/roleinfo &lt;player&gt;</td><td>What role someone is in, and their colour</td></tr> <tr><td>/reloadperms</td><td>Re-read the config and reapply to everyone online</td></tr> </tbody></table></div> <h4>How it works</h4> <details> <summary>Inheritance is a list, not a graph</summary> <div class="body"> <p>LuckPerms resolves inheritance at runtime — a group points at its parent, that parent points at its own, and the effective set is computed by walking the tree. Powerful, and the reason a misconfigured setup can be genuinely hard to debug.</p> <p>Here each role simply lists every permission it has, including the ones it shares with the roles below it. Owner's list contains the dev, staff and member nodes explicitly. It's more typing and it duplicates entries — and in exchange, what a role can do is the list next to its name. There is no resolution step to reason about and no way to be surprised by an inherited node you forgot about.</p> <p>That trade only works because the list is short. At forty roles it would be unmanageable, and at that size you should be running LuckPerms.</p> </div> </details> <details> <summary>Permissions are attachments, rebuilt from scratch every time</summary> <div class="body"> <p>Bukkit grants permissions through attachments, and the easy mistake is to add them incrementally and lose track — a stale attachment keeps granting a permission long after it should have gone.</p> <p>So nothing is ever adjusted in place. Every refresh removes every attachment the plugin is holding for that player, then rebuilds the whole set from their role plus their personal grants. Applying a change and applying it for the first time are the same code path, which means the state after a change can't drift from what a fresh login would produce.</p> <p>Attachments are tracked per player and dropped when they disconnect, so a long-running server doesn't accumulate references to people who left hours ago.</p> </div> </details> <details> <summary>The star is the point</summary> <div class="body"> <p>A permission plugin nobody can see is a permission plugin nobody values. The visible half is a coloured star and role label in front of the player's name, applied to both the tab list and their display name, in the role's own hex colour.</p> <p>It's the same reasoning as ranks on a store page: people pay for, and care about, the part that other players can see. The permission nodes are what the plugin does; the star is what it's <em>for</em>.</p> <p>One caveat worth stating plainly: this sets the player's display name, so a chat plugin that builds its own format from scratch will ignore it. On a server already running a chat formatter, the star shows in tab and the chat format stays that plugin's job.</p> </div> </details> <details> <summary>Storage is a flat file, on purpose</summary> <div class="body"> <p>Role assignments and per-player permissions live in a <code>data.yml</code> next to the config, written on every change. No database, no connection pool, no driver to install.</p> <p>For a single server with a normal player count that's the right answer — it's readable, it's editable by hand in an emergency, and it backs up by being copied. The moment you need several servers sharing one permission set, this is the wrong tool and LuckPerms is the right one.</p> </div> </details> <h4>What it deliberately doesn't do</h4> <p>Worth being straight about, because picking this over LuckPerms should be an informed choice:</p> <ul> <li><strong>Offline players.</strong> Commands target players who are online. Setting someone's role while they're away isn't supported.</li> <li><strong>Multi-server sync.</strong> One server, one file.</li> <li><strong>Contexts and tracks.</strong> No per-world permissions, no promotion ladders.</li> <li><strong>Temporary permissions.</strong> Nothing expires on its own.</li> </ul> <p>Each of those is a feature LuckPerms has and this doesn't. If you need one, use LuckPerms — it's free and it's better at being LuckPerms. This is for the servers that were never going to use any of them.</p></template>
-<template id="tpl-ffastats"><p class="lede">A live scoreboard of how you're actually doing. Kills, deaths, wins, losses, your best streak, your current streak and your K/D — on screen while you play, not buried behind a command.</p><p class="stk">Java · Paper 1.21</p> <h4>Commands</h4> <div class="tbl"><table> <tbody><tr><th>Command</th><th>Who</th><th>What it does</th></tr> <tr><td>/stats</td><td>everyone</td><td>Your kills, deaths, wins, losses, best and current streak, and K/D</td></tr> <tr><td>/statsedit</td><td>admin</td><td>Opens the editor for changing what the board shows</td></tr> </tbody></table></div> <h4>What it tracks</h4> <p>Seven numbers, each of which can be switched off if you don't want it on the board:</p> <div class="tbl"><table> <tbody><tr><th>Stat</th><th>Why it's there</th></tr> <tr><td>Kills</td><td>The headline number, and the one people compare</td></tr> <tr><td>Deaths</td><td>Meaningless alone, essential next to kills</td></tr> <tr><td>Wins / Losses</td><td>Outcomes rather than raw fights — a different measure of doing well</td></tr> <tr><td>Best streak</td><td>A personal record to beat, which is what keeps people playing</td></tr> <tr><td>Current streak</td><td>The one that creates tension. A long streak makes you play differently</td></tr> <tr><td>K/D ratio</td><td>The number people actually argue about</td></tr> </tbody></table></div> <h4>How it works</h4> <details> <summary>Current streak is the number that changes behaviour</summary> <div class="body"> <p>Kills and deaths are history — they tell you what already happened and nothing about right now. A current streak is live. It goes up while you're winning and it's gone the moment you're not, which means a player sitting on a good one plays more carefully than they otherwise would.</p> <p>That's the whole reason both streaks are on the board rather than just a total. Best streak gives you something to chase; current streak gives you something to lose. On an FFA server, where there's no objective other than fighting, those two numbers are most of what makes a session feel like it has stakes.</p> </div> </details> <details> <summary>Everything on the board is a toggle</summary> <div class="body"> <p>All seven stats are individually switchable in the config, because the right board depends on the server. A pure deathmatch server might want kills, streaks and K/D and nothing else. A server with rounds cares about wins and losses. Showing everything by default and letting people delete what they don't want is easier than making them assemble it.</p> <p>The board title and its colours are configurable too — it ships with a purple-to-pink gradient, and both ends are set in the config rather than hardcoded, so it can be made to match a server's existing branding instead of clashing with it.</p> <p>There's also a seasonal flag, for servers that want to reset the table and start a new competition rather than have month-one players permanently at the top.</p> </div> </details> <details> <summary>Small on purpose</summary> <div class="body"> <p>The whole plugin is a few kilobytes. It does one thing — count some numbers and put them on a scoreboard — and it doesn't need a database, a permissions tree or a dependency to do it.</p> <p>Not everything has to be AegisStaff. A server owner who wants a stats board should be able to drop in a jar, restart, and be finished, and anything that made that harder would be working against the point of it.</p> </div> </details></template>
-<template id="tpl-skripts"><p class="lede">Not everything deserves a plugin. These are the tools a live server runs on day to day — handing out crate keys, letting staff post as another player, printing the rules. Small surface, written to sit on top of the plugins rather than duplicate them.</p><p class="stk">Skript · LuckPerms · 3 scripts · 5 commands</p> <h4>keys.sk</h4> <p>Crate key handouts for staff. Three commands wrapping KyronCrates so nobody has to remember internal crate ids, with every handout logged.</p> /givekey /keyall /keys <p>3 commandsaudit logdefers to the plugin</p> <h4>makesay.sk</h4> <p>Posts a chat line as another player, formatted so it matches the server's real chat exactly — rank prefix included, read live from LuckPerms.</p> /makesay LuckPerms audit log <p>1 commandrank-aware formatting</p> <h4>rules.sk</h4> <p>The Spear SMP rules in chat. Six numbered sections, formatted to stay readable in a scrolling chat window and editable without a restart.</p> /rules 6 sections <p>1 commandplayers + console</p> <h4>The thread running through all three</h4> <p><strong>Never duplicate what a plugin already owns.</strong> <code>keys.sk</code> could mint its own key items and doesn't — it calls KyronCrates and lets the plugin stay the only thing that decides what a valid key is. A script that reimplements a plugin's data format works right up until the day the plugin changes it.</p> <p><strong>Anything that can be abused gets logged.</strong> Handing out loot and speaking as another player are both things people argue about afterwards. Both write to their own file with who did it, to whom, and what was sent — because chat scrollback is not evidence.</p> <p><strong>Wrong input should teach you the right input.</strong> Run these with no arguments and you get the list of valid crates, or the list of online players — not a usage string and not an error. The most common reason staff mistype one of these is that they're half-remembering a name.</p></template>
-<template id="tpl-kyronsmp"><p class="lede">The storefront for a Java 1.21 server — twelve ranks across two game modes, gift cards, Stripe checkout and a live player count. Then built four more times in four different visual directions, off the same data, so the owner could pick one by looking at it rather than by describing it.</p><p class="stk">Vanilla JS · no framework · no build step · Stripe Payment Links · Node dev server</p> <h4>What's on it</h4> <p>Nine SMP ranks from £1 to £10, three FFA ranks, and two gift card denominations. Every rank carries the same four perks — custom prefix on tab, a rank kit, a chat tag and a Discord role — so the page has to sell the difference between them on identity rather than on a feature list. The £1 tier lets you write your own prefix, subject to staff approval.</p> <p>Around the store: a hero with the live player count and a one-click IP copy, a "what happens after I pay" section, gift card redemption steps, the rules, and the terms and privacy pages a payment processor expects to see. Light and dark toggle throughout.</p> <div class="tbl"><table> <tbody><tr><th>SMP rank</th><th>Price</th><th>FFA rank</th><th>Price</th></tr> <tr><td>Custom Rank of Choice</td><td>£1.00</td><td>Kyron +</td><td>£2.50</td></tr> <tr><td>Sargelaw</td><td>£1.50</td><td>VIP</td><td>£3.00</td></tr> <tr><td>Flame</td><td>£2.50</td><td>Kyron ++</td><td>£5.00</td></tr> <tr><td>Eggchan</td><td>£3.00</td><td></td><td></td></tr> <tr><td>Clown</td><td>£3.50</td><td>Gift card</td><td>£5.00</td></tr> <tr><td>Jaden</td><td>£6.50</td><td>Gift card</td><td>£10.00</td></tr> <tr><td>Minutetech</td><td>£7.00</td><td></td><td></td></tr> <tr><td>Shoebilly</td><td>£8.00</td><td></td><td></td></tr> <tr><td>Wemmbu</td><td>£10.00</td><td></td><td></td></tr> </tbody></table></div> <h4>How it works</h4> <details> <summary>One data file, five complete rebuilds</summary> <div class="body"> <p>Every rank, price, checkout link, perk list, colour code and blurb lives in a single <code>data.js</code> that assigns one object to <code>window.KYRON</code>. Nothing is written into the markup. Each theme reads that object and renders itself from it.</p> <pre><code>window.KYRON = { ip: "kyron.mygame.host", version: "Java 1.21+", perks: ["Custom prefix on tab", "Rank kit", ...], ranks: [ { name: "Flame", price: 2.50, tag: "Flame", colour: "#5EE6B0", mc: "&amp;6", blurb: ... }, ... ] }</code></pre> <p>Each rank carries its hex colour <em>and</em> the Minecraft colour code the prefix actually renders in, so the chat preview on the site shows the tag in the same colour the player will see it in game. Getting that wrong is the fastest way to a refund request.</p> <p>A price change is one number, once. Five themes follow. That mattered more than it sounds like it should: the whole point of building five was that the client could change their mind about the look without anyone re-entering nine ranks by hand.</p> <p>kyron-site/data.js</p> </div> </details> <details> <summary>Why five versions, and what each one was testing</summary> <div class="body"> <p>Asking someone to describe the site they want gets you adjectives. Showing them five finished sites gets you a decision. Each one commits properly to a direction rather than hedging, and each lays the ranks out differently, because the rank list is where the whole page lives or dies.</p> <div class="tbl"><table> <tbody><tr><th>Theme</th><th>Direction</th><th>Ranks laid out as</th></tr> <tr><td>Nightfall</td><td>Dark violet, glass cards, glow — the modern gaming-server look</td><td>3-up card grid with chat previews</td></tr> <tr><td>Parchment</td><td>Warm paper, serif headlines, editorial and quiet</td><td>A priced list, not cards</td></tr> <tr><td>Terminal</td><td>Mono, green on black, sharp corners, scanlines</td><td>A data table</td></tr> <tr><td>Aurora</td><td>Bright, soft gradients, rounded and friendly</td><td>Wide rows with big pricing</td></tr> <tr><td>Shipped build</td><td>The direction that won, finished out</td><td>—</td></tr> </tbody></table></div> <p>A small Node server puts each theme on its own port so all five can sit open in five tabs and be flipped between, rather than compared from memory. It's about sixty lines, no dependencies, and it refuses to serve anything outside the site directory.</p> <pre><code>http://localhost:8000 -&gt; kyron.html http://localhost:8001 -&gt; nightfall.html http://localhost:8002 -&gt; parchment.html http://localhost:8003 -&gt; terminal.html http://localhost:8004 -&gt; aurora.html</code></pre> <p>kyron-site/server.js</p> </div> </details> <details> <summary>Taking money without a backend</summary> <div class="body"> <p>The site is static. There is no server holding card details, no database of orders, and nothing of mine sitting between a player and their bank — checkout is a Stripe Payment Link per product, so the card form is Stripe's page on Stripe's domain.</p> <p>For a server store that's the right trade. The alternative is running a payment backend for the sake of eleven fixed-price products, and taking on the liability that comes with it. This way the riskiest thing the site does is redirect.</p> <p>What that leaves is the part players actually get confused by: what happens between paying and having the rank. So the page answers it directly — a "what happens after I pay" section, gift card redemption steps written out, and a support email on every page. Most store tickets are that question, and answering it on the page is cheaper than answering it eleven times a week.</p> </div> </details> <details> <summary>Live player count</summary> <div class="body"> <p>The hero shows how many people are on right now, which is the single most persuasive thing a server store can put above the fold, and the fastest way to look dead if it breaks. It degrades to the plain IP rather than to a zero or a spinner when the query fails.</p> <p>Next to it, one button that copies the IP to the clipboard — <code>kyron.mygame.host</code>, with the raw <code>46.249.47.73:25006</code> as the fallback for clients that don't resolve the hostname — and one that opens the Discord. Those two buttons are what the page is for; everything else is underneath them.</p> </div> </details></template>
+<footer>fresh - Made for Minecraft</footer>
 
 <script>
-  const ASSET = "https://freshy46.github.io/";
-  const de = document.documentElement, $ = id => document.getElementById(id);
-  const rnd0 = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const params = location.search, SILENT = /[?&]silent\b/.test(params);
-  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const ticks = [];
-  const SC = { y: scrollY, v: 0 };
-  ticks.push((now, dt) => { const ny = SC.y + (scrollY - SC.y) * Math.min(1, dt * 9); SC.v = (ny - SC.y) / Math.max(dt, .001); SC.y = ny; });
-
-  /* ---------- pixel nebula (static) ---------- */
-  (function nebula() {
-    const c = $("neb"), W = 200, H = 112; c.width = W; c.height = H;
-    const x = c.getContext("2d"), img = x.createImageData(W, H); const P = [...Array(512)].map(() => rnd0());
-    const lat = (i, j) => P[((i * 73856093) ^ (j * 19349663)) & 511];
-    const vn = (a, b) => { const i = Math.floor(a), j = Math.floor(b), fx = a - i, fy = b - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy); const p = lat(i, j), q = lat(i + 1, j), r = lat(i, j + 1), s = lat(i + 1, j + 1); return p + (q - p) * u + (r - p) * v + (p - q - r + s) * u * v; };
-    const fbm = (a, b) => { let s = 0, m = .5; for (let o = 0; o < 5; o++) { s += m * vn(a, b); a *= 2; b *= 2; m /= 2; } return s; };
-    for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) {
-      const nx = xx / W * 3.4, ny = yy / H * 2, n = fbm(nx + 1.7, ny + 4.2), m = fbm(nx * 1.3 + 9, ny * 1.3 + 2), t = fbm(nx * .8 + 20, ny * .8 + 7);
-      const dx = (xx - W * .5) / W, dy = (yy - H * .5) / H, core = Math.exp(-(dx * dx * 6 + dy * dy * 12) * 8);
-      const e = Math.max(0, n - .46) * 2.7 + core * 1.2, ro = Math.max(0, m - .5) * 3.1 + core * .4, te = Math.max(0, t - .55) * 1.8;
-      let R = 7 + e * 140 + ro * 128 + te * 20, G = 6 + e * 66 + ro * 28 + te * 90, B = 11 + e * 28 + ro * 62 + te * 130;
-      const d = (rnd0() - .5) * 14; R += d; G += d; B += d; const q = v => clamp(Math.round(v / 28) * 28, 0, 255);
-      const k = (yy * W + xx) * 4; img.data[k] = q(R); img.data[k + 1] = q(G); img.data[k + 2] = q(B); img.data[k + 3] = 255;
+  // One page per nav link: #home, #roles, #vouches, #contact.
+  (function () {
+    var views = document.querySelectorAll('[data-view]');
+    var links = document.querySelectorAll('nav a');
+    function show() {
+      var name = location.hash.slice(1);
+      if (!document.querySelector('[data-view="' + name + '"]')) name = 'home';
+      views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      document.title = name === 'home' ? 'fresh' : 'fresh · ' + name.charAt(0).toUpperCase() + name.slice(1);
+      scrollTo(0, 0);
     }
-    x.putImageData(img, 0, 0);
+    addEventListener('hashchange', show);
+    show();
   })();
 
-  /* ---------- twinkling stars over the pixel nebula (the original background) ---------- */
-  const SH = { extra: 0, boost: 0, calm: false };
-  (function stars() {
-    const c = $("bgfx"), x = c.getContext("2d"); let W, H, st = [], mx = 0, my = 0;
-    const tints = ["#ffffff", "#ffffff", "#ffffff", "#c9f5e2", "#ffc4dc"];
-    const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; mx = W / 2; my = H / 2;
-      st = [...Array(Math.round(W * H / 8500))].map(() => ({ x: Math.random() * W, y: Math.random() * H, s: Math.random() < .07 ? 3 : Math.random() < .4 ? 2 : 1, p: Math.random() * 6.28, sp: .5 + Math.random() * 1.6, d: .2 + Math.random() * .8, c: tints[Math.floor(Math.random() * tints.length)] })); };
-    const draw = t => { x.clearRect(0, 0, W, H);
-      for (const s of st) { x.globalAlpha = .3 + .7 * (.5 + .5 * Math.sin(t / 1000 * s.sp + s.p)); x.fillStyle = s.c;
-        const ox = (mx - W / 2) * .014 * s.d, oy = (my - H / 2) * .014 * s.d, px = Math.round(s.x + ox), py = Math.round(((s.y + oy - SC.y * .06 * s.d) % H + H) % H);
-        x.fillRect(px, py, s.s, s.s); if (s.s === 3) { x.fillRect(px - 3, py + 1, 9, 1); x.fillRect(px + 1, py - 3, 1, 9); } }
-      x.globalAlpha = 1; };
-    size(); draw(0); addEventListener("resize", () => { size(); draw(0); });
-    if (!reduce) { addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true }); ticks.push(now => draw(now)); }
-  })();
-  (function loop() { let last = 0; const f = now => { const dt = Math.min(.05, (now - (last || now)) / 1000), k = dt * 60; last = now; if (!document.hidden) for (const t of ticks) t(now, dt, k); requestAnimationFrame(f); }; requestAnimationFrame(f); })();
+  // Builds a 3D model of the character from skin.png (a standard 64x64
+  // Minecraft skin) out of CSS boxes, one textured div per box face.
+  (function () {
+    var stage = document.getElementById('skin');
+    var model = document.getElementById('model');
+    var S = 7; // screen pixels per skin pixel
+    // name, texture origin [u, v], size [w, h, d], centre [x, y, z], swing
+    var parts = [
+      ['head',  [0, 0],   [8, 8, 8],  [0, -12, 0]],
+      ['body',  [16, 16], [8, 12, 4], [0, -2, 0]],
+      ['armR',  [40, 16], [4, 12, 4], [-6, -2, 0], 'a'],
+      ['armL',  [32, 48], [4, 12, 4], [6, -2, 0],  'b'],
+      ['legR',  [0, 16],  [4, 12, 4], [-2, 10, 0], 'b'],
+      ['legL',  [16, 48], [4, 12, 4], [2, 10, 0],  'a']
+    ];
+    // Outer layer (hat, jacket, sleeves, trousers) sits just outside each part.
+    var outer = { head: [32, 0], body: [16, 32], armR: [40, 32], armL: [48, 48], legR: [0, 32], legL: [0, 48] };
 
-    /* ---------- hero: ghost rows, roles, marquee ---------- */
-  (function typing() { return; const rt = $("rt"), roles = ["Plugin developer", "Skript tooling", "Discord bots", "Storefronts", "AI tooling", "Texture packs"];
-    if (reduce) { rt.textContent = roles[0]; return; } let ri = 0, ci = 0, del = false;
-    (function tick() { const w = roles[ri]; rt.textContent = w.slice(0, ci); let wait = del ? 38 : 85;
-      if (!del && ci === w.length) { del = true; wait = 1500; } else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; wait = 350; } else ci += del ? -1 : 1; setTimeout(tick, wait); })(); })();
-
-  /* ---------- data ---------- */
-  const STAT = { jarvis: ["222", "tools behind it"], crysgear: ["12", "aspects, each with an awakened form"], kyroncrates: ["17", "classes, in-game editor"], aegisstaff: ["124", "classes, 40+ commands"],
-    freshsus: ["Anti-ESP", "hidden server-side"], civilisation: ["War", "towns, treasuries, alliances"], blockmorph: ["Prop hunt", "plus a free-roam disguise"], morph: ["Per-viewer", "state, so others see a mob"],
-    customperms: ["4", "roles, no dependencies"], ffastats: ["Live", "kills, streaks and K/D"], skripts: ["3", "scripts"], kyronsmp: ["9", "ranks, Stripe checkout"] };
-  const P = [
-    { n: "JARVIS", s: "jarvis", cat: "ai", kind: "AI assistant", img: "assets/img/jarvis.jpg", d: "My own AI assistant. Voice in, voice out, 222 tools behind it, and a full live HUD built around it." },
-    { n: "Crysgear", s: "crysgear", cat: "plugin", kind: "Paper plugin", img: "assets/img/crysgear-items.png", pix: 1, d: "Cores and Aspects. Twelve aspects, awakened forms, a Multicore that holds several at once, and quality you can stake." },
-    { n: "KyronCrates", s: "kyroncrates", cat: "plugin", kind: "Paper plugin", d: "Physical crates and keys for an FFA server. Weighted loot, a roulette spin, and an in-game editor that replaces the config file." },
-    { n: "AegisStaff", s: "aegisstaff", cat: "plugin", kind: "Paper plugin", img: "assets/img/aegis-panel.png", d: "The whole staff side of a server. Punishments that escalate on their own, staff mode, reports, and an audit log that watches the staff too." },
-    { n: "Fresh's Sus", s: "freshsus", cat: "plugin", kind: "Paper plugin", d: "Catches players tunnelling down to find bases, and hides those bases from ESP clients server-side." },
-    { n: "Civilisation", s: "civilisation", cat: "plugin", kind: "Paper plugin", d: "Towns, borders, treasuries and war. Players found nations, tax their citizens, sign alliances and fight over territory." },
-    { n: "Block Morph", s: "blockmorph", cat: "plugin", kind: "Paper plugin", d: "Prop hunt, and a free-roam disguise. Become a solid block, lock yourself in place, and find out if anyone walks into you." },
-    { n: "Morph", s: "morph", cat: "plugin", kind: "Paper plugin", d: "Turn into a mob. Everyone else sees a zombie walking around doing exactly what you're doing." },
-    { n: "CustomPerms", s: "customperms", cat: "plugin", kind: "Paper plugin", d: "Ranks and permissions without LuckPerms. Four roles, a coloured star on every name, a config you can read in one sitting." },
-    { n: "FFA Stats", s: "ffastats", cat: "plugin", kind: "Paper plugin", d: "A live scoreboard of kills, deaths, wins, losses, streaks and K/D, on screen while you play." },
-    { n: "Skript tooling", s: "skripts", cat: "skript", kind: "Skript", d: "The small stuff a live server actually runs on: key handouts, staff chat tools, rules." },
-    { n: "Kyron SMP store", s: "kyronsmp", cat: "web", kind: "Front-end", d: "Nine ranks, Stripe checkout, live player count. Built five times over from one data file so the client could pick a direction." }
-  ];
-
-  /* ---------- work: scroll-driven 3D gallery (cards flow past the camera) ---------- */
-  const cam = $("cam"), tun = $("work"), cards = []; tun.style.setProperty("--n", P.length);
-  const sheet = $("sheet");
-  function openSheet(p) { $("sn").textContent = p.n; $("sk2").textContent = p.kind; const b = $("sbody"); b.innerHTML = ""; b.append(document.getElementById("tpl-" + p.s).content.cloneNode(true)); $("sheetin").scrollTop = 0; sheet.showModal(); }
-  $("sclose").onclick = () => sheet.close(); sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
-  P.forEach(p => {
-    const a = el("article", "glass proj pc"); a.dataset.cat = p.cat; p.el = a;
-    const bt = el("button", "pt"); bt.type = "button"; bt.setAttribute("aria-expanded", "false");
-    const th = el("span", "thumb"); th.append(el("span", "big", STAT[p.s][0]), el("span", "sm", STAT[p.s][1]), el("span", "kd", p.kind));
-    if (p.img) { const im = new Image(); im.alt = p.n + " in game"; im.loading = "lazy"; if (p.pix) im.className = "pix"; im.onload = () => { th.classList.add("has-img"); th.prepend(im); }; im.src = (location.protocol === "file:" || location.hostname === "localhost" ? ASSET : "") + p.img; }
-    const bd = el("span", "pbody"); bd.append(el("b", null, p.n), el("span", "d", p.d), el("span", "go", "Open details"));
-    bt.append(th, bd); const pd = el("div", "pdetail"); a.append(bt, pd); cam.append(a); cards.push(a);
-    bt.addEventListener("click", () => {
-      if (!de.classList.contains("no-tun")) { const i = P.indexOf(p); if (i === lastIdx) openSheet(p); else goTo(i); return; }
-      const open = !a.classList.contains("open");
-      cards.forEach(o => { o.classList.remove("open"); o.querySelector(".pt").setAttribute("aria-expanded", "false"); });
-      if (open) { if (!pd.firstChild) { const pb = el("div", "pb"); pb.append(document.getElementById("tpl-" + p.s).content.cloneNode(true)); pd.append(pb); }
-        a.classList.add("open"); bt.setAttribute("aria-expanded", "true"); setTimeout(() => a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 60); }
+    function face(box, u, v, fw, fh, transform) {
+      var f = document.createElement('div');
+      f.className = 'face';
+      f.style.width = fw * S + 'px';
+      f.style.height = fh * S + 'px';
+      f.style.left = -fw * S / 2 + 'px';
+      f.style.top = -fh * S / 2 + 'px';
+      f.style.backgroundSize = 64 * S + 'px ' + 64 * S + 'px';
+      f.style.backgroundPosition = -u * S + 'px ' + -v * S + 'px';
+      f.style.transform = transform;
+      box.appendChild(f);
+    }
+    function box(uv, size, grow) {
+      var b = document.createElement('div');
+      var u = uv[0], v = uv[1], w = size[0], h = size[1], d = size[2];
+      var hw = w * S / 2, hh = h * S / 2, hd = d * S / 2;
+      face(b, u + d,         v + d, w, h, 'translateZ(' + hd + 'px)');                 // front
+      face(b, u + 2 * d + w, v + d, w, h, 'rotateY(180deg) translateZ(' + hd + 'px)'); // back
+      face(b, u,             v + d, d, h, 'rotateY(-90deg) translateZ(' + hw + 'px)'); // right side
+      face(b, u + d + w,     v + d, d, h, 'rotateY(90deg) translateZ(' + hw + 'px)');  // left side
+      face(b, u + d,         v,     w, d, 'rotateX(90deg) translateZ(' + hh + 'px)');  // top
+      face(b, u + d + w,     v,     w, d, 'rotateX(-90deg) translateZ(' + hh + 'px)'); // bottom
+      if (grow) b.style.transform = 'scale3d(' + (w + grow) / w + ',' + (h + grow) / h + ',' + (d + grow) / d + ')';
+      return b;
+    }
+    parts.forEach(function (p) {
+      var name = p[0], size = p[2], c = p[3];
+      // Each part hangs from the top of its box, so limbs swing from the shoulder or hip.
+      var at = 'translate3d(' + c[0] * S + 'px,' + (c[1] - size[1] / 2) * S + 'px,' + c[2] * S + 'px)';
+      var g = document.createElement('div');
+      g.style.transform = at;
+      if (p[4]) { g.className = 'limb swing-' + p[4]; g.style.setProperty('--at', at); }
+      var inner = document.createElement('div');
+      inner.style.transform = 'translateY(' + size[1] * S / 2 + 'px)';
+      inner.appendChild(box(p[1], size, 0));
+      inner.appendChild(box(outer[name], size, name === 'head' ? 1 : 0.5));
+      g.appendChild(inner);
+      model.appendChild(g);
     });
-  });
-  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    cards.forEach(r => { r.hidden = !(b.dataset.f === "all" || r.dataset.cat === b.dataset.f); if (r.hidden) r.classList.remove("open"); }); }));
-  let tunTop = 0, tunH = 0, pp = 0, lastpp = -1, lastIdx = -1;
-  const setMode = () => { const no = innerWidth < 900 || reduce; de.classList.toggle("no-tun", no); de.classList.toggle("no-hs", no); if (typeof hsLayout === "function") hsLayout(); if (no) cards.forEach(c => { c.style.transform = ""; c.style.opacity = ""; c.style.pointerEvents = ""; }); lastpp = -1; layout(); };
-  function layout() { const r = tun.getBoundingClientRect(); tunTop = r.top + scrollY; tunH = tun.offsetHeight - innerHeight; }
-  const STEP = 30;   // degrees between neighbouring cards; 12 cards close the ring
-  const wheelR = () => clamp(innerWidth * .52, 560, 780);
-  function goTo(i) { scrollTo({ top: tunTop + (i / (cards.length - 1)) * tunH, behavior: reduce ? "auto" : "smooth" }); }
-  function fly(p) { const n = cards.length, rot = p * (n - 1) * STEP, R = wheelR(); cam.style.setProperty("--R", R + "px"); let idx = 0, best = 1e9;
-    cards.forEach((c, i) => { const d = i * STEP - rot, ad = Math.abs(d), o = clamp(1 - (ad - 50) / 36, 0, 1), sc = 1 + clamp(1 - ad / 30, 0, 1) * .1;
-      c.style.transform = `translate(-50%,-50%) rotateY(${d.toFixed(2)}deg) translateZ(${R}px) rotateY(${(-d * 1.5).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      c.style.opacity = o.toFixed(3); c.style.pointerEvents = o > .4 ? "auto" : "none"; c.style.zIndex = String(1000 - Math.round(ad)); if (ad < best) { best = ad; idx = i; } });
-    if (idx !== lastIdx) { lastIdx = idx; $("ti").textContent = String(idx + 1).padStart(2, "0"); $("tt").textContent = P[idx].n; } $("tb").style.transform = `scaleX(${p})`; }
-  addEventListener("keydown", e => { if (de.classList.contains("no-tun") || sheet.open || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (scrollY < tunTop - innerHeight * .3 || scrollY > tunTop + tunH + innerHeight * .3) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); goTo(Math.min(cards.length - 1, lastIdx + 1)); } else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(Math.max(0, lastIdx - 1)); } });
-  ticks.push((now, dt) => { if (de.classList.contains("no-tun") || tunH <= 0) return; const tp = clamp((scrollY - tunTop) / tunH, 0, 1); pp += (tp - pp) * Math.min(1, dt * 7); if (Math.abs(tp - pp) < .0004) pp = tp;
-    if (pp !== lastpp && scrollY > tunTop - innerHeight && scrollY < tunTop + tunH + innerHeight) { fly(pp); lastpp = pp; } });
-  addEventListener("resize", setMode); addEventListener("load", layout); if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body); setMode();
 
-  /* ---------- real visit counter: counts actual visits, nothing is made up ---------- */
-  function visitCounter(opt) { opt = opt || {}; const row = $("vrow"), out = $("vc"), NS = "freshy46-github-io", KEY = "visits";
-    const local = location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.protocol === "file:";
-    let skip = false, counted = false;
-    try { if (/[?&]nocount\b/.test(location.search)) localStorage.setItem("nocount", "1"); skip = localStorage.getItem("nocount") === "1"; } catch (e) {}
-    try { counted = sessionStorage.getItem("counted") === "1"; } catch (e) {}
-    const hit = opt.force === true || !(local || SILENT || skip || counted);   // a visit is counted once per browser session
-    fetch("https://abacus.jasoncameron.dev/" + (hit ? "hit" : "get") + "/" + NS + "/" + KEY).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-      if (!d || typeof d.value !== "number") return; if (hit) { try { sessionStorage.setItem("counted", "1"); } catch (e) {} }
-      row.hidden = false; const to = d.value, fmt = n => n.toLocaleString("en-US");
-      if (reduce || document.hidden) { out.textContent = fmt(to); return; } const t0 = performance.now();
-      (function s(t) { const p = Math.min((t - t0) / 900, 1); out.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(s); })(t0); }).catch(() => {}); }
-  visitCounter();
+    // Slow turn on its own; drag sideways to spin it.
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var angle = -25, dragging = false, lastX = 0, last = performance.now();
+    function draw() { model.style.transform = 'rotateX(-12deg) rotateY(' + angle + 'deg)'; }
+    function tick(now) {
+      if (!dragging && !still) angle += (now - last) * 0.02;
+      last = now; draw();
+      requestAnimationFrame(tick);
+    }
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true; lastX = e.clientX;
+      stage.classList.add('dragging');
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      angle += (e.clientX - lastX) * 0.8; lastX = e.clientX;
+    });
+    function stop() { dragging = false; stage.classList.remove('dragging'); }
+    stage.addEventListener('pointerup', stop);
+    stage.addEventListener('pointercancel', stop);
+    draw(); requestAnimationFrame(tick);
 
-  /* ---------- downloads (section removed) ---------- */
-  if (document.getElementById("dlgrid")) {
-  const DL = [{"file": "SimpleFakeBase-1.0.0.jar", "name": "SimpleFakeBase", "version": "1.0.0", "desc": "Paste a schematic anywhere so media can film a fake base raid.", "cmds": ["spawnfakebase"], "soft": ["WorldEdit", "FastAsyncWorldEdit"], "kb": 27.8}, {"file": "SimpleFly-2.0.0.jar", "name": "SimpleFly", "version": "2.0.0", "desc": "/fly and /flyspeed with saved settings.", "cmds": ["simplefly", "fly", "flyspeed"], "soft": [], "kb": 10.9}, {"file": "SimpleHomes-1.0.0.jar", "name": "SimpleHomes", "version": "1.0.0", "desc": "Set, visit and manage homes.", "cmds": ["sethome", "home", "delhome", "homes"], "soft": [], "kb": 38.0}, {"file": "SimpleSettings-1.0.0.jar", "name": "SimpleSettings", "version": "1.0.0", "desc": "/settings - choose whether other players can send you teleport requests, payments and messages.", "cmds": ["settings"], "soft": [], "kb": 10.2}, {"file": "SimpleStaffTime-1.0.0.jar", "name": "SimpleStaffTime", "version": "1.0.0", "desc": "Tracks how long staff are online each day and sends a report to a Discord webhook when the day ends.", "cmds": ["stafftime"], "soft": [], "kb": 15.1}];
-  DL.forEach(p => { const c = el("div", "glass dl"); const h = el("div", "dl-h"); h.append(el("h3", null, p.name), el("span", null, "v" + p.version));
-    c.append(h, el("p", null, p.desc), el("div", "cmds", p.cmds.map(x => "/" + x).join(" ")));
-    if (p.soft && p.soft.length) c.append(el("div", "opt", "Optional: " + p.soft.join(" or ")));
-    const f = el("div", "dl-f"), a = el("a", "btn sm", "Download .jar"); a.href = "downloads/" + p.file; a.setAttribute("download", ""); a.dataset.name = p.name; f.append(el("small", null, p.kb + " KB"), a); c.append(f); $("dlgrid").append(c); });
+    var probe = new Image();
+    probe.onerror = function () { stage.parentNode.style.display = 'none'; };
+    probe.src = 'assets/skin.png';
+  })();
 
-  }
-  /* ---------- thank-you popup after a download ---------- */
-  (function thanks() { const box = $("thanks"); let timer = 0;
-    const hide = () => { box.classList.remove("on"); clearTimeout(timer); setTimeout(() => { if (!box.classList.contains("on")) box.hidden = true; }, 350); };
-    const show = name => { const many = name === "all five plugins"; $("thanksMsg").textContent = "Thanks for downloading " + name + ". " + (many ? "Unzip them into your server's plugins folder and restart." : "Drop it into your server's plugins folder and restart."); box.hidden = false; void box.offsetWidth; box.classList.add("on"); clearTimeout(timer); timer = setTimeout(hide, 12000); };
-    document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("#downloads a[download]"); if (a) show(a.dataset.name || "the plugin"); });   // the download itself is never blocked
-    $("thanksX").onclick = hide; $("thanksOk").onclick = hide; $("thanksGo").addEventListener("click", hide); box.addEventListener("click", e => { if (e.target === box) hide(); });
-    addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("on")) hide(); }); })();
-
-  /* ---------- skills + services ---------- */
-  [["{ }", "Java", "Java 21 on Paper 1.21. Crysgear is 153 classes, AegisStaff is 124.", 9], ["API", "Paper API", "Commands, GUIs, custom items, NBT keys, holograms and per-viewer disguises.", 9],
-   [".sk", "Skript", "The glue on a live server: key handouts, staff chat tools, rules.", 1], ["PNG", "Texture packs", "Custom item models and bitmap fonts, built to match the plugin.", 1],
-   ["BOT", "Discord bots", "discord.js v14. AegisStaff feeds staff activity straight to Discord.", 1], ["</>", "Front-end", "Vanilla JS, no framework. A Stripe store built five ways from one data file.", 1],
-   ["AI", "AI tooling", "Voice, tool calling and long-term memory. JARVIS has 222 tools behind one conversation.", 1], ["DB", "Databases", "SQLite or MySQL for what has to survive: punishments and audit logs.", 1]
-  ].forEach(([g, t, d, n]) => { const c = el("div", "glass sk tilt"); c.style.setProperty("--w", Math.round(n / 12 * 100) + "%"); c.append(el("div", "gl", g), el("h3", null, t), el("p", null, d)); const b = el("div", "bar"); b.append(el("i")); c.append(b, el("div", "lab", "Shipped in " + n + " of 12")); $("sk").append(c); });
-  [[null, "Plugins", "Java on Paper 1.21. Combat systems, loot, claims, staff tools, minigames, economies. Anything that needs to hold up with real players hitting it.", "Java 21 · Paper / Spigot · SQLite / MySQL"],
-   [null, "Mods", "Client and server-side mods where a plugin can't reach. Custom rendering, new mechanics, things that need to change the game rather than sit on top of it.", "Java · custom mechanics"],
-   [null, "Texture packs", "Custom item models, textures and bitmap fonts, built to match a plugin so the custom gear actually looks custom instead of being a renamed stick.", "Custom model data · item models · chat fonts"],
-   [null, "Discord bots", "discord.js v14. Moderation, logging, applications, ticket systems, and bots that talk to your Minecraft server rather than sitting beside it.", "discord.js v14 · slash commands · moderation"]
-  ].forEach(([ic, t, d, m], idx) => { const c = el("div", "glass svc"); c.style.setProperty("--i", idx);
-    const mid = el("div"); mid.append(el("h3", null, t), el("div", "m", m)); const rt = el("div"); const a = el("a", null, "How commissions work →"); a.href = "#process"; rt.append(el("p", null, d), a); c.append(mid, rt); $("svc").append(c); });
-
-  /* ---------- behaviour: reveals, counters, tilt, timeline, menu, copy, wipe ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".rv").forEach(e => io.observe(e));
-  document.querySelectorAll(".sk, .hrv").forEach(e => io.observe(e));
-  // safety net: anything at or above the lower part of the screen is shown, even if a fast scroll skipped the observer
-  const revealPassed = () => document.querySelectorAll(".hrv:not(.in), .rv:not(.in)").forEach(h => { if (h.getBoundingClientRect().top < innerHeight * .92) { h.classList.add("in"); io.unobserve(h); } });
-  addEventListener("scroll", revealPassed, { passive: true }); addEventListener("resize", revealPassed); revealPassed();
-  document.querySelectorAll("[data-to]").forEach(b => { const to = +b.dataset.to; if (reduce) { b.textContent = to; return; }
-    const o = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now(); (function s(t) { const p = Math.min((t - t0) / 1200, 1); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(s); })(t0); }), { threshold: .6 }); o.observe(b); });
-  if (fine && !reduce) document.querySelectorAll(".tilt").forEach(t => { t.addEventListener("pointermove", e => { const r = t.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; t.style.transform = `perspective(900px) rotateY(${(px * 9).toFixed(2)}deg) rotateX(${(-py * 9).toFixed(2)}deg) translateY(-3px)`; }); t.addEventListener("pointerleave", () => { t.style.transform = ""; }); });
-  const tl = $("tl"), fill = $("tlfill"), items = [...tl.querySelectorAll(".tl-i")];
-  const tlTick = () => { const r = tl.getBoundingClientRect(), line = innerHeight * .62, p = clamp((line - r.top) / r.height, 0, 1); fill.style.height = `calc(${(p * 100).toFixed(1)}% - 16px)`; items.forEach(i => i.classList.toggle("on", i.getBoundingClientRect().top + 30 < line)); };
-  addEventListener("scroll", tlTick, { passive: true }); addEventListener("resize", tlTick); tlTick();
-  const navEl = $("nav"), menuBtn = $("menuBtn"); const setMenu = o => { navEl.dataset.open = o; menuBtn.setAttribute("aria-expanded", o); menuBtn.textContent = o ? "Close" : "Menu"; };
-  menuBtn.addEventListener("click", () => setMenu(navEl.dataset.open !== "true"));
-  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => { const h = $("hint2"), lab = b.querySelector(".hc") || b, orig = lab.textContent, base = h.textContent;
-    const ok = () => { lab.textContent = "Copied"; h.textContent = "Copied. Add me and say what you're after."; setTimeout(() => { lab.textContent = orig; h.textContent = base; }, 2400); };
-    (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy).then(ok) : Promise.reject()).catch(() => { h.textContent = "Username: " + b.dataset.copy; }); }));
-  /* ---------- scroll effects ---------- */
-  // 1. hero: the wordmark swells and fades as you leave it, the copy drifts slower
-  (function heroScroll() { if (reduce) return; const nm = $("wordmark"), row = $("heroRow"), cue = document.querySelector(".scrollcue");
-    ticks.push(() => { const p = clamp(SC.y / (innerHeight * .85), 0, 1); if (p === 0 && !nm.style.transform) return;
-      nm.style.transform = `translateY(${(p * 110).toFixed(1)}px) scale(${(1 + p * .28).toFixed(3)})`; nm.style.opacity = (1 - p * .9).toFixed(3);
-      row.style.transform = `translateY(${(p * 50).toFixed(1)}px)`; row.style.opacity = (1 - p * 1.15).toFixed(3); cue.style.opacity = (1 - p * 3).toFixed(3); }); })();
-  // 2. words light up one by one as the paragraph scrolls into the middle of the screen
-  (function scrub() { const list = [...document.querySelectorAll("[data-scrub]")].map(e => { const words = e.textContent.trim().split(/\s+/); e.textContent = ""; return { e, w: words.map(t => { const s = el("span", "sw", t + " "); e.append(s); return s; }) }; });
-    if (reduce) return; ticks.push(() => { const vh = innerHeight; list.forEach(o => { const r = o.e.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40) return;
-      const p = clamp((vh * .86 - r.top) / (vh * .45 + r.height * .5), 0, 1), n = o.w.length; o.w.forEach((s, i) => { s.style.opacity = (.15 + .85 * clamp(p * (n + 5) - i, 0, 1)).toFixed(3); }); }); }); })();
-  // 3. skills: the page stops, the row rides sideways while you scroll
-  var hsTop = 0, hsH = 0, hsDist = 0; const track = $("sk");
-  function hsLayout() { const hs = $("skills"), tr = $("sk"); if (de.classList.contains("no-hs")) { hs.style.height = ""; hsH = 0; tr.style.transform = ""; return; }
-    hsDist = Math.max(0, tr.scrollWidth - innerWidth + 24); hs.style.height = (hsDist + innerHeight + 260) + "px"; hsH = hs.offsetHeight - innerHeight; hsTop = hs.getBoundingClientRect().top + scrollY; }
-  addEventListener("resize", () => { setTimeout(hsLayout, 60); }); addEventListener("load", hsLayout); hsLayout(); setTimeout(hsLayout, 400);
-  ticks.push(() => { if (de.classList.contains("no-hs") || hsH <= 0) return; track.style.transform = `translateX(${(-clamp((SC.y - hsTop) / hsH, 0, 1) * hsDist).toFixed(1)}px)`; });
-  // 4. marquee: speeds up and leans with scroll speed
-  (function marquee() { const m = $("mq"); m.innerHTML = [0, 1].map(() => ["Java 21", "Paper API", "Skript", "discord.js", "Stripe", "SQLite / MySQL", "Flask", "Resource packs", "Crash-safe", "Built to order"].map(t => `<span>${t}</span>`).join("")).join("");
-    if (reduce) return; m.style.animation = "none"; let x = 0; ticks.push((now, dt) => { x -= (70 + Math.min(Math.abs(SC.v), 4000) * .5) * dt; const h = m.scrollWidth / 2; if (h > 0 && -x >= h) x += h; m.style.transform = `translateX(${x.toFixed(1)}px) skewX(${clamp(-SC.v * .006, -14, 14).toFixed(2)}deg)`; }); })();
-  // 5. services: each card shrinks and dims as the next one slides over it
-  (function stack() { if (reduce) return; const cs = [...document.querySelectorAll(".svc")]; ticks.push(() => { if (innerWidth < 700) { cs.forEach(c => { c.style.transform = ""; c.style.opacity = ""; }); return; }
-    cs.forEach((c, i) => { const nx = cs[i + 1]; if (!nx) return; const top = parseFloat(getComputedStyle(c).top) || 0, f = clamp(1 - (nx.getBoundingClientRect().top - (top + 20)) / c.offsetHeight, 0, 1); c.style.transform = `scale(${(1 - f * .07).toFixed(4)})`; c.style.opacity = (1 - f * .45).toFixed(3); }); }); })();
-  // 6. backdrop: the nebula drifts slower than the page
-  (function parallax() { if (reduce) return; const neb = $("neb"); ticks.push(() => { neb.style.transform = `translateY(${(-SC.y * .05).toFixed(1)}px) scale(1.12)`; }); })();
-
-  /* section wipe: the screen sweeps, and the jump happens while it's covered */
-  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href").slice(1), t = id && $(id); if (!t) return; e.preventDefault(); setMenu(false);
-    const jump = () => { if (id === "work") scrollTo({ top: (de.classList.contains("no-tun") ? t.getBoundingClientRect().top + scrollY : tunTop), behavior: "instant" }); else t.scrollIntoView({ behavior: "instant", block: "start" }); history.replaceState(null, "", "#" + id); };
-    if (reduce) { jump(); return; } const w = $("wipe"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go"); setTimeout(jump, 430); setTimeout(() => w.classList.remove("go"), 900); });
-</script>
-<section class="embed" id="p-aegisstaff"><h2 class="embed-h">AegisStaff</h2><iframe class="embed-f" src="aegisstaff.html" title="AegisStaff" scrolling="no"></iframe></section>
-<section class="embed" id="p-blockmorph"><h2 class="embed-h">Block Morph</h2><iframe class="embed-f" src="blockmorph.html" title="Block Morph" scrolling="no"></iframe></section>
-<section class="embed" id="p-civilisation"><h2 class="embed-h">Civilisation</h2><iframe class="embed-f" src="civilisation.html" title="Civilisation" scrolling="no"></iframe></section>
-<section class="embed" id="p-crysgear"><h2 class="embed-h">Crysgear</h2><iframe class="embed-f" src="crysgear.html" title="Crysgear" scrolling="no"></iframe></section>
-<section class="embed" id="p-customperms"><h2 class="embed-h">CustomPerms</h2><iframe class="embed-f" src="customperms.html" title="CustomPerms" scrolling="no"></iframe></section>
-<section class="embed" id="p-details"><h2 class="embed-h">Contact</h2><iframe class="embed-f" src="details.html" title="Contact" scrolling="no"></iframe></section>
-<section class="embed" id="p-ffastats"><h2 class="embed-h">FFA Stats</h2><iframe class="embed-f" src="ffastats.html" title="FFA Stats" scrolling="no"></iframe></section>
-<section class="embed" id="p-freshsus"><h2 class="embed-h">Fresh&#x27;s Sus</h2><iframe class="embed-f" src="freshsus.html" title="Fresh&#x27;s Sus" scrolling="no"></iframe></section>
-<section class="embed" id="p-jarvis"><h2 class="embed-h">JARVIS</h2><iframe class="embed-f" src="jarvis.html" title="JARVIS. A personal AI assistant with a voice, a HUD and 222 " scrolling="no"></iframe></section>
-<section class="embed" id="p-kyroncrates"><h2 class="embed-h">KyronCrates</h2><iframe class="embed-f" src="kyroncrates.html" title="KyronCrates" scrolling="no"></iframe></section>
-<section class="embed" id="p-kyronsmp"><h2 class="embed-h">Kyron SMP store</h2><iframe class="embed-f" src="kyronsmp.html" title="Kyron SMP store" scrolling="no"></iframe></section>
-<section class="embed" id="p-morph"><h2 class="embed-h">Morph</h2><iframe class="embed-f" src="morph.html" title="Morph" scrolling="no"></iframe></section>
-<section class="embed" id="p-reviews"><h2 class="embed-h">Reviews</h2><iframe class="embed-f" src="reviews.html" title="Reviews" scrolling="no"></iframe></section>
-<section class="embed" id="p-services"><h2 class="embed-h">Services</h2><iframe class="embed-f" src="services.html" title="Services" scrolling="no"></iframe></section>
-<section class="embed" id="p-sk-keys"><h2 class="embed-h">keys.sk</h2><iframe class="embed-f" src="sk-keys.html" title="keys.sk" scrolling="no"></iframe></section>
-<section class="embed" id="p-sk-makesay"><h2 class="embed-h">makesay.sk</h2><iframe class="embed-f" src="sk-makesay.html" title="makesay.sk" scrolling="no"></iframe></section>
-<section class="embed" id="p-sk-rules"><h2 class="embed-h">rules.sk</h2><iframe class="embed-f" src="sk-rules.html" title="rules.sk" scrolling="no"></iframe></section>
-<section class="embed" id="p-skripts"><h2 class="embed-h">Skript tooling</h2><iframe class="embed-f" src="skripts.html" title="Skript tooling" scrolling="no"></iframe></section>
-<canvas id="dots" aria-hidden="true"></canvas>
-<script src="assets/dots.js"></script>
-<script>
-(function(){
- document.querySelectorAll("iframe.embed-f").forEach(function(f){
-  f.addEventListener("load",function(){try{ d0=0;
-   var d=f.contentDocument;if(!d)return;
-   var st=d.createElement("style");
-   st.textContent="header,nav,footer,.nav,.topbar,#nav,#snd,[id=snd],.cookie,.scrollcue,#loader,#snow,.veil{display:none!important}body{padding-top:0!important;min-height:0!important;margin:0!important}html,body{overflow:visible!important;height:auto!important}";
-   d.head.appendChild(st);
-   var fit=function(){var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);if(h>1400){f.scrolling="yes";h=1400}else{f.scrolling="no"}f.style.height=h+"px"};
-   fit();new ResizeObserver(fit).observe(d.body);
-  }catch(e){}});
- });
-})();
+  // Falling snow, drawn on a canvas behind the page.
+  (function () {
+    var c = document.getElementById('snow');
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d');
+    var flakes = [];
+    var lastW = 0;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function resize() { c.width = innerWidth; c.height = innerHeight; }
+    function init() {
+      flakes = [];
+      var n = Math.min(120, Math.floor(innerWidth / 12));
+      for (var i = 0; i < n; i++) {
+        flakes.push({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2 + 1, s: Math.random() * 0.6 + 0.2 });
+      }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        ctx.fillRect(Math.round(f.x), Math.round(f.y), f.r, f.r);
+        f.y += f.s;
+        f.x += Math.sin(f.y / 30) * 0.2;
+        if (f.y > c.height) { f.y = -4; f.x = Math.random() * c.width; }
+      }
+      if (!still) requestAnimationFrame(tick);
+    }
+    resize(); init(); lastW = innerWidth; tick();
+    // Phones fire resize when the address bar hides on scroll; only start the
+    // snow over when the width really changes, so it does not jump.
+    addEventListener('resize', function () {
+      resize();
+      if (innerWidth !== lastW) { lastW = innerWidth; init(); }
+      if (still) tick();
+    });
+  })();
 </script>
 </body>
 </html>
