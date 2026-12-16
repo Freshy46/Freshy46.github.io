@@ -187,6 +187,33 @@
   .visits .dot { width: 8px; height: 8px; background: #5be37d; box-shadow: 0 0 6px #5be37d; animation: blink 1.6s steps(2) infinite; }
   @keyframes blink { 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .visits .dot { animation: none; } }
+  /* Hover: buttons pop up a few pixels with a block shadow, and press down on click */
+  .btn, .handle, .links a {
+    position: relative;
+    transition: transform .15s steps(3), box-shadow .15s steps(3), background-color .15s;
+  }
+  .btn:hover, .handle:hover, .links a:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: inset -4px -4px 0 #224a78, 4px 4px 0 #050a14;
+  }
+  .btn.alt:hover, .links a:hover, .handle:hover { box-shadow: inset -4px -4px 0 #0b1424, 4px 4px 0 #050a14; }
+  .btn:active, .handle:active, .links a:active {
+    transform: translate(1px, 1px);
+    box-shadow: inset 4px 4px 0 #0b1424;
+    transition-duration: .05s;
+  }
+  .btn:hover::after, .links a:hover::after {
+    content: "\25B6"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-size: 8px; color: var(--gold); animation: nudge .6s steps(2) infinite;
+  }
+  .btn { padding-right: 24px; }
+  @keyframes nudge { 50% { right: 5px; } }
+  nav a { display: inline-block; transition: transform .15s steps(3); }
+  nav a:hover { transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .handle, .links a, nav a { transition: none; }
+    .btn:hover::after, .links a:hover::after { animation: none; }
+  }
   footer { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--muted); font-size: 9px; padding: 8px 0 30px; position: relative; z-index: 1; }
   @media (max-width: 600px) {
     body { font-size: 10px; }
